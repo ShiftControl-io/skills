@@ -5,6 +5,7 @@
 ## What you can do today
 
 - **Stop chasing invoices through your inbox.** Ask your AI to *"refresh my subscription info from my recent invoices"* and it'll search your email **and your Xero bills**, match each invoice to an app in ShiftControl, show you exactly what would change (e.g. Slack $8/user/mo → $7/user/mo, contract through 2027-03-15), and update only what you approve. Each change records a short note in the app explaining where the new values came from.
+- **Know who holds which license and role.** Ask *"set up licenses and roles for Notion"* and your AI drafts the plans and roles, matches your team to them, and shows you paid seats nobody is using. It can also merge apps you once split by plan into one.
 - **Ask someone else to find them.** If the invoices live in the bookkeeper's Xero or finance's inbox, your AI writes a request they can run themselves. They send back one file; you review the proposed changes as usual. They never need a ShiftControl login, and nothing is written on their side.
 - **Use the AI tool you already use.** Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Continue.dev, ChatGPT, Gemini — see [INSTALL.md](INSTALL.md) for your tool.
 - **Sign in once.** Connecting takes a single OAuth click through your normal ShiftControl login. Your AI gets exactly the permissions you already have — nothing more.
@@ -20,6 +21,7 @@
 - *"Show me the discovered apps nobody has reviewed yet, and dismiss the ones that are clearly personal tools."*
 - *"Suspend jamie@example.com's account at 6pm this Friday, and show me which apps and groups they're in."*
 - *"Refresh my ShiftControl subscription costs from my recent invoices."*
+- *"Set up licenses and roles for Notion from this member export."*
 
 Your AI shows you what it plans to change and waits for your approval before it writes anything.
 
@@ -28,6 +30,7 @@ Your AI shows you what it plans to change and waits for your approval before it 
 | Skill | What it does | Status |
 |---|---|---|
 | [`refresh-subscription-info`](skills/refresh-subscription-info/) | Finds SaaS invoices — in email, in Xero bills, or in a file a colleague collected — and proposes ShiftControl subscription updates (cost, billing frequency, contract terms, notes). | v0.3.0 |
+| [`set-up-app-access`](skills/set-up-app-access/) | Sets up licenses, roles and prices for an app, records who holds each one, and merges apps that were split by plan. | v0.1.0 |
 
 More coming. See [open skill proposals](https://github.com/ShiftControl-io/skills/issues?q=label%3Askill-request).
 
