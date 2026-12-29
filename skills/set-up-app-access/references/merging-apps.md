@@ -44,6 +44,8 @@ Each step is its own numbered change. Do not start a step until the one before i
    - everyone has a license recorded, or the user accepted the gap
    - the kept app's annual estimate equals the old entries added together, or you can explain the difference
    - no old entry holds a sign-on that is still in use
+   - no old entry has an open request. Check with `list_work_items`
+   - if employees can request an old entry, they can also request the kept app. Compare `requestable` in `get_app`. If no tool can change it, ask the user to turn it on in ShiftControl, then read it again
 9. **Archive the old entries.** Ask for this approval on its own. Name each entry and say what goes with it:
 
 ```

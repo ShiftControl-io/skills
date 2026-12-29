@@ -11,6 +11,8 @@ Compare the vendor's list with `list_app_users`.
 3. **Same name, different email.** Not a match. Ask.
 4. **Shared or service accounts**, such as `billing@example.com`. List them separately. They often hold a paid seat, and often an admin role.
 
+An admin account that exists only at the vendor, such as a break-glass or setup account, cannot be recorded in ShiftControl. Tell the user, and offer to name it in the app's notes.
+
 `list_app_users` can return warnings and unmatched people. Read both before you trust the list, and pass them on.
 
 ## The four groups
@@ -35,6 +37,10 @@ Point out anyone who is suspended in the directory and still holds a paid seat o
 - **Records from a group stay.** This call replaces individual records only. If a person's license comes from a group default, do not record it again.
 
 Record people who already hold the access. If someone should have a different license from the one they hold, record what they hold **today**, then offer the change as a request.
+
+### Check a long list
+
+For an app with many people, the reply from `list_app_access_holdings` can be too long to read in full. Do not report success from part of it. If the reply was saved to a file, compare every person in the file with the approved list. If it was not, compare the names and options in each reply from `record_app_access_holdings`, and check that the "Not set" counts and the annual estimate are what you expect. Tell the user which check you used.
 
 ## When there is no list
 

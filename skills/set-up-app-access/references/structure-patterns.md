@@ -37,6 +37,8 @@ Role      MULTIPLE, not ranked         one option for each vendor role you track
 
 Do not create a License choice. The cost stays on the app as a fixed cost. Use `SINGLE` and ranked instead if the vendor allows only one role for each person.
 
+**Include the ordinary role**, such as "Member", when most people are not admins. Make it the default. Without it, everyone who is not an admin shows as "Not set", which looks the same as "we do not know". An admin can hold it together with an admin role.
+
 A vendor can offer dozens of roles. Start with the roles people actually hold, plus every role that can manage members, billing or security. Offer to add the rest.
 
 ## Pattern 3: a suite of separate products
