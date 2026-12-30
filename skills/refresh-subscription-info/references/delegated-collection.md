@@ -116,7 +116,7 @@ Every field maps onto something the skill already writes or already reasons abou
 | `invoiceType` | `full` or `incremental`; drives the reliability matrix | yes |
 | `invoiceDate` | The note line, and latest-invoice selection | yes |
 | `perUnitCost` | `cost` — decimal string, never a number | no |
-| `costStructure` | `costStructure` — `user` / `flat` / `tiered` | required whenever `perUnitCost` is present |
+| `costStructure` | `costStructure` — `user` / `contract` (read `flat` in an older file as `contract`) | required whenever `perUnitCost` is present |
 | `currency` | `costCurrency` — ISO 4217 | required whenever `perUnitCost` is present |
 | `billingFrequency` | `billingFrequency` — `month` or `year` only, never `quarter` | no |
 | `totalSeats` | Context for the proposal | no |

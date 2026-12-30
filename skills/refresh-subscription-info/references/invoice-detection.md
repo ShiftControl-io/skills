@@ -74,7 +74,7 @@ The two types carry very different reliability for the fields this skill cares a
 | Vendor | ✅ reliable | ✅ reliable |
 | Invoice date | ✅ reliable | ✅ reliable |
 | Per-unit cost | ✅ reliable | ❌ **DO NOT use** — prorated math will be wrong |
-| Cost structure (user / flat / tiered) | ✅ reliable | ⚠️ OK if explicitly stated |
+| Cost structure (user / contract) | ✅ reliable | ⚠️ OK if explicitly stated |
 | Currency | ✅ reliable | ✅ reliable |
 | Billing frequency | ✅ derivable from service period | ❌ service period is partial |
 | Total seats (after this invoice) | ✅ reliable | ✅ reliable when stated ("Your subscription now includes N seats") |
@@ -108,7 +108,7 @@ ShiftControl stores per-unit cost AND billing frequency separately, so the norma
 
 **Cadence is `month` or `year` only — no `quarter`.** ShiftControl's product currently renders monthly and annual cadences; a `quarter` value (which the API technically accepts) does not display correctly. When an invoice is billed quarterly, convert it to the annual equivalent (quarterly amount × 4), store `billingFrequency = "year"`, and record the true cadence in the note (e.g. *"Billed quarterly; stored as annual equivalent"*). Revisit this once the product adds more cadences.
 
-**Cost structure is mandatory whenever a cost is written.** In ShiftControl, a cost with a blank `costStructure` is **not counted in spend totals** — the app silently drops out of the numbers. So treat `cost` + `costStructure` + `costCurrency` as an all-or-nothing set: never propose a bare cost. Full invoices reliably reveal the structure (per-seat line items → `user`, presented as "per user"; a single fixed charge → `flat`, presented as "flat fee (per contract)"; usage brackets → `tiered`). When it's genuinely ambiguous, ASK the user rather than leaving it blank. Always use the plain labels "per user" and "flat fee (per contract)" when talking to the user — the bare word "flat" is unclear — while still storing the `flat` value. This also means a useful standalone audit: any existing app that already has a cost but a blank structure should be flagged for the user to fix, because its spend isn't being counted today.
+**Cost structure is mandatory whenever a cost is written.** In ShiftControl, a cost with a blank `costStructure` is **not counted in spend totals** — the app silently drops out of the numbers. So treat `cost` + `costStructure` + `costCurrency` as an all-or-nothing set: never propose a bare cost. Full invoices reliably reveal the structure (per-seat line items → `user`, presented as "per user"; a single fixed charge → `contract`, presented as "flat fee (per contract)"; usage brackets → ask the user). When it's genuinely ambiguous, ASK the user rather than leaving it blank. Always use the plain labels "per user" and "flat fee (per contract)" when talking to the user — the bare word "flat" is unclear — while storing the `contract` value. This also means a useful standalone audit: any existing app that already has a cost but a blank structure should be flagged for the user to fix, because its spend isn't being counted today.
 
 ## Vendor identity beyond the "From" address
 

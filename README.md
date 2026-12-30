@@ -29,7 +29,7 @@ Your AI shows you what it plans to change and waits for your approval before it 
 
 | Skill | What it does | Status |
 |---|---|---|
-| [`refresh-subscription-info`](skills/refresh-subscription-info/) | Finds SaaS invoices — in email, in Xero bills, or in a file a colleague collected — and proposes ShiftControl subscription updates (cost, billing frequency, contract terms, notes). | v0.3.0 |
+| [`refresh-subscription-info`](skills/refresh-subscription-info/) | Finds SaaS invoices — in email, in Xero bills, or in a file a colleague collected — and proposes ShiftControl subscription updates (cost, billing frequency, contract terms, notes). | v0.3.1 |
 | [`set-up-app-access`](skills/set-up-app-access/) | Sets up licenses, roles and prices for an app, records who holds each one, and merges apps that were split by plan. | v0.1.0 |
 
 More coming. See [open skill proposals](https://github.com/ShiftControl-io/skills/issues?q=label%3Askill-request).

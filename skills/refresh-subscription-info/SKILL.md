@@ -2,7 +2,7 @@
 name: refresh-subscription-info
 description: Reconcile ShiftControl subscription records against real invoices — from email, Xero bills, or a file collected by a colleague. Every change is proposed for approval before any write.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Refresh Subscription Info
@@ -161,7 +161,7 @@ The same classification applies to a Xero bill: a small mid-period bill from a v
 - **Invoice date** — when the invoice was issued.
 - **Service period** — what the charge covers (e.g. "Jan 1 – Jan 31, 2026").
 - **Per-unit cost** — per-user or per-seat cost, as a decimal string (e.g. `"5.00"`). **Full invoices only** — skip on incrementals.
-- **Cost structure** — `user` (per user / per-seat) or `flat` (a **flat fee** for the whole account — i.e. **per contract**, not per user); `tiered` for usage brackets. Always describe these to the user as **"per user"** vs **"flat fee (per contract)"** — the bare word "flat" is unclear. The value stored in ShiftControl is still `user` / `flat` / `tiered`. **This field is MANDATORY whenever you propose a cost — see the rule below.**
+- **Cost structure** — `user` (per user / per-seat) or `contract` (a **flat fee** for the whole account, not per user). Always describe these to the user as **"per user"** vs **"flat fee (per contract)"** — the bare word "flat" is unclear. The value stored in ShiftControl is `user` or `contract`. **This field is MANDATORY whenever you propose a cost — see the rule below.**
 - **Currency** — ISO 4217 code (USD, EUR, etc.).
 - **Billing frequency** — `month` or `year`, inferred from the service period. **Full invoices only.** Do NOT emit `quarter` — see the cadence rule below.
 - **Total seats after the change** — useful for both types when stated ("Your subscription now includes 50 seats").
@@ -170,9 +170,9 @@ The same classification applies to a Xero bill: a small mid-period bill from a v
 
 **Cost structure is a MUST-fill field (do not leave it blank).** ShiftControl does not count a cost that has no cost structure — the app drops out of spend totals, so a cost written without one is worse than no cost at all: the record looks populated and the number silently doesn't reach the spend figures. The cost record is therefore **all-or-nothing**: whenever you propose a `cost`, you MUST also set `costStructure` and `costCurrency`. Never write a bare cost.
 
-The product calls these **per user** and **per contract**; the API values are `user` and `flat`. Use the product's words when you talk to the user and the API's values when you write. `tiered` exists for usage brackets.
+The product calls these **per user** and **per contract**; the API values are `user` and `contract`. Use the product's words when you talk to the user and the API's values when you write. An older record or collection file can say `flat`: it means `contract`. Usage brackets have no value of their own: use `contract` with the total fixed amount, or `user` with the per-user amount, and ask which one fits.
 
-- **When the invoice makes the structure clear, set it.** Per-seat line items, a quantity × unit-amount line, or "N users × $X" → `user`. A single fixed charge with no seat language anywhere → `flat`. Usage brackets → `tiered`.
+- **When the invoice makes the structure clear, set it.** Per-seat line items, a quantity × unit-amount line, or "N users × $X" → `user`. A single fixed charge with no seat language anywhere → `contract`. Usage brackets → ask.
 - **When it's genuinely ambiguous, ask — but ask once, for everything.** Don't interrupt the user per app. Collect every unresolved structure question and put them in a single block in the Step 7 proposal, alongside the blank-structure apps from the Step 1 audit. One question, one answer, all of them resolved:
 
   > **Cost structure needed — these won't count toward spend until it's set (3):**
@@ -361,6 +361,8 @@ Then tell them how to send it back, and that the requestor will review every pro
 - ❌ Creating new apps, or archiving/deleting apps. If an invoice doesn't match a tracked app, surface it as "not tracked". If an app is no longer paid for, surface it as an archive candidate — never act on either yourself.
 
 ## Version
+
+**v0.3.1** — a fixed fee is written as `contract`, the value ShiftControl stores, and usage brackets are no longer sent as `tiered`, which ShiftControl refuses.
 
 **v0.3.0** — cost structure hardened end to end: the product's own words (per user / per contract), every unresolved structure question batched into one ask instead of interrupting per app, a cost held back rather than written when the structure is still unknown, and a post-write readback confirming the structure actually landed; Xero bills as a first-class source, with environment-aware detection and connection advice, both MCP server shapes, and the zero-total / default-window / tax-inclusive traps; PDF attachment extraction via the Gmail RAW format, size-gated and validated (this reverses v0.2.0's claim that the default Gmail connector cannot read attachments); delegated collection — Collect and Apply modes, a request artifact, and a versioned hand-back file in JSON, CSV or Markdown; cross-source reconciliation rules.
 

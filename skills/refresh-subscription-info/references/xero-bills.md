@@ -161,7 +161,7 @@ Two things to tell them regardless of environment: the connection is read-only f
 - ❌ Stopping at the first page of results.
 - ❌ Deriving a cost from a zero-total bill, or reading a run of them as "these apps are free now".
 - ❌ Recording the tax-inclusive total as the subscription cost.
-- ❌ Inferring `costStructure: flat` from a bill with no line items.
+- ❌ Inferring `costStructure: contract` from a bill with no line items.
 - ❌ Reading `quantity` as a seat count. On journal-style bills it is `1.0` regardless; the seats are in the description text.
 - ❌ Skipping a zero-total bill's line items. The header nets to zero; the lines carry the period cost.
 - ❌ Promising the user you can open a PDF attached to a Xero bill. You can see that it exists; you cannot fetch it.
