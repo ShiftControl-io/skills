@@ -84,11 +84,11 @@ Do not fill a gap from memory. Plans and role names change often. If you cannot 
 Read [references/structure-patterns.md](references/structure-patterns.md) for the patterns and worked examples. The rules that matter most:
 
 - **A license is something you pay for. A role is what someone may do.** Only a license can have a price.
-- **Most apps need one License choice and one Role choice.** Add a separate License choice for each product a person can hold independently, such as a suite sold as several products.
+- **Most apps need one License choice and one Role choice.** For a suite sold as several products, use one Products choice that lets a person hold several.
 - **Let people hold several roles when the vendor does.** Some vendors give one role per person. Others, such as many cloud platforms, let one person hold several. Set the choice to match.
 - **Leave out the License choice when the vendor does not charge per person.** Record the total as a `contract` cost on the app, and set up roles only.
 - **Use Simple mode.** If the app needs choices that depend on other choices, set up what fits and point the user to the Advanced settings in ShiftControl for the rest.
-- **Add a "None" option to a product that not everyone gets.** Without it, "has no license" and "we do not know" look the same.
+- **Add a "None" option to a one-per-person license that not everyone gets.** Without it, "has no license" and "we do not know" look the same. A choice that lets people hold several does not need one.
 - **Track only what someone will act on.** Keep every role that can manage users, billing or security. Fold the rest together if the user does not care about the difference.
 - **Turn off "requestable"** for roles only an admin should hand out, such as an owner.
 
@@ -181,7 +181,7 @@ If you change a proposal after the user approved it, ask again.
 
 ## Good to know
 
-- **Group defaults are optional.** `set_group_access_defaults` gives everyone in a group the same license and role. The first save records it for current members. After that, each new member and each change creates a task for someone to do. Offer it only when a whole group really does share one license, and explain the tasks first. Give every required choice: if you leave one out, ShiftControl fills in its default and records it for the whole group.
+- **Group defaults are optional.** `set_group_access_defaults` gives everyone in a group the same license and role. The first save records it for current members. After that, each new member and each change creates a task for someone to do. Offer it only when a whole group really does share one license, and explain the tasks first. Before you propose it, read `list_group_members`. An entry under `unmatched` can be recorded and counted in spend, even though the person has left. Name it to the user, and check the annual estimate after the save. Give every required choice: if you leave one out, ShiftControl fills in its default and records it for the whole group.
 - **Recording a license is not assigning the app.** If a person does not have the app in ShiftControl, propose `assign_to_app` as a separate change. For an app linked to a connected directory, it also removes any group that was added to the app directly in that directory's console. Read the tool's description to the user before they approve.
 - **A free app stays at zero** even with priced licenses. If the app is marked free and you find a price, ask which is right.
 - **Credits and startup discounts end.** If an invoice shows a charge that a credit or discount cancels, record what the customer pays today. Put the full price and the end date, if known, in the app's notes, so the cost is not a surprise later.

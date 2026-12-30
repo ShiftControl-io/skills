@@ -35,7 +35,7 @@ Each step is its own numbered change. Do not start a step until the one before i
 1. **Record the starting point.** For every entry: people, groups, annual estimate, contract dates and notes. Show the user this table. It is also the only way back, because restoring an archived app does not restore its assignments.
 2. **Draft the licenses** on the app you keep. The old entries usually are the options: "Acme Standard" and "Acme Premium" become Standard and Premium. Save without prices.
 3. **Move the people.** Use `assign_to_app` to give the kept app the same groups and individuals as the old entries. Assign the group where the old entry used a group. Read the warning in that tool's description about groups in a connected directory. Say it to the user before they approve.
-4. **Record licenses.** Which old entry a person came from is good evidence of their plan. Check it against the vendor's list if you have one. A person in both the Standard and the Premium entry needs a question, not a guess.
+4. **Record licenses.** Which old entry a person came from is good evidence of their plan. Check it against the vendor's list if you have one. **Old entries are often incomplete**, so people can hold products the entries never showed. When the two disagree, the vendor's list wins and spend can go up. Tell the user that the bill did not change, only the record of it. A person in both the Standard and the Premium entry needs a question, not a guess.
 5. **Move the contract details.** Copy the renewal date, billing frequency and currency that still apply to the kept app. If the old entries disagree, ask.
 6. **Rename the kept app** if it still carries a plan name. `update_app` also writes to a connected directory. Read its description first.
 7. **Add prices.** From now until step 9, spend counts both the kept app and the old entries. Tell the user, and go straight on.
@@ -54,6 +54,7 @@ Last step: archive the old entries. The new setup is checked and complete.
 9. Archive "Acme Standard" (24 users) and "Acme Premium" (6 users)
    - All 30 users are already in "Acme"
    - Removes their assignments to the old entries, and any sign-on those entries have
+   - Removes the old entries' shortcuts from the employee portal. People open everything from "Acme"
    - Keeps the cost and contract history
    - You can restore an entry later, but it comes back with no users in it
 
@@ -61,6 +62,7 @@ Reply "approve 9" to archive them, or leave them for now.
 ```
 
 10. **Check again.** Read the archived list, the kept app and its people. Compare total spend with the starting point.
+11. **Think about new people.** If people get the kept app through a group, a new member gets the app with no license recorded. Offer a group default for what everyone in that group holds. Read the notes on group defaults in the main skill first.
 
 If the user stops before step 9, say plainly that both sets of entries still count toward spend. Offer to remove the prices from the kept app until they are ready.
 

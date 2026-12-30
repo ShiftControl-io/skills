@@ -40,7 +40,7 @@ Record people who already hold the access. If someone should have a different li
 
 ### Check a long list
 
-`list_app_access_holdings` returns people in pages. While `has_more` is true, call it again with `page` set to `next_page` and the same `pageSize`. Read every page, then compare every person with the approved list. Do not report success from part of the list. If a page is too long to read, start again from page 0 with a smaller `pageSize`.
+`list_app_access_holdings` returns people in pages. While `has_more` is true, call it again with `page` set to `next_page` and the same `pageSize`. Read every page, then compare every person with the approved list. Do not report success from part of the list. Use a `pageSize` of 25 when people hold several products or the app has a group default, because each person takes more room. If a page is still too long to read, start again from page 0 with a smaller one.
 
 The "Not set" counts cover the whole app on every page. Do not add them together.
 

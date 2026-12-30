@@ -46,15 +46,22 @@ A vendor can offer dozens of roles. Start with the roles people actually hold, p
 One vendor, several products, and each person has some of them. Atlassian is the usual example, with Jira, Confluence and Jira Service Management.
 
 ```
-Jira                      LICENSE, SINGLE, ranked     None < Standard < Premium
-Confluence                LICENSE, SINGLE, ranked     None < Standard < Premium
-Jira Service Management   LICENSE, SINGLE, ranked     None < Agent
-Role                      ROLE, SINGLE, ranked        User < Admin
+Products   LICENSE, MULTIPLE, not ranked, optional   Confluence, Jira, Jira Service Management, ...
+Role       ROLE, SINGLE, ranked, required            User < Product admin < Organization admin
 ```
 
-Use one choice for each product, because a person can hold any mix. A person's cost is the sum of what they hold. The price of "None" is `0`.
+**Use one Products choice when each product has one plan for the whole company.** A person holds each product they use, and their cost is the sum. Name the options after the products, not the plans. Do not add a "None" option: a person who holds nothing shows as "Not set".
 
-If one plan covers the whole site for a product, list only that plan and "None". Do not list plans the customer does not have.
+Include every product that is billed per person, such as a sign-on or security add-on that covers everyone. Its invoice can be separate, so ask.
+
+**Use one choice for each product only when people are on different plans of the same product**, such as some on Standard and some on Premium:
+
+```
+Product A   LICENSE, SINGLE, ranked   None < Standard < Premium
+Product B   LICENSE, SINGLE, ranked   None < Standard
+```
+
+Here the price of "None" is `0`.
 
 ## Pattern 4: a base subscription with a paid extra
 
