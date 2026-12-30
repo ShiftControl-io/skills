@@ -40,7 +40,9 @@ Record people who already hold the access. If someone should have a different li
 
 ### Check a long list
 
-For an app with many people, the reply from `list_app_access_holdings` can be too long to read in full. Do not report success from part of it. If the reply was saved to a file, compare every person in the file with the approved list. If it was not, compare the names and options in each reply from `record_app_access_holdings`, and check that the "Not set" counts and the annual estimate are what you expect. Tell the user which check you used.
+`list_app_access_holdings` returns people in pages. While `has_more` is true, call it again with `page` set to `next_page` and the same `pageSize`. Read every page, then compare every person with the approved list. Do not report success from part of the list. If a page is too long to read, start again from page 0 with a smaller `pageSize`.
+
+The "Not set" counts cover the whole app on every page. Do not add them together.
 
 ## When there is no list
 
