@@ -24,7 +24,7 @@ It covers only the person you are talking to. In this skill, that person is **th
 
 ## What done looks like
 
-1. The owner knows which apps have broad access to their mail, files, calendar or contacts.
+1. The owner knows which apps can reach their mail, files, calendar or contacts, and which of those have broad access.
 2. They made a decision about each of those, because they were asked and not because you assumed.
 3. The apps they no longer need are removed, and checked.
 4. Nothing they rely on stopped working without a warning.
@@ -51,13 +51,13 @@ Read [references/permissions.md](references/permissions.md). It puts permissions
 - **Some:** can reach one kind of data, such as the calendar or contacts
 - **Sign-in only:** knows the owner's name and email address, and nothing else
 
-An app's level is its **strongest** permission. If a permission is not in the reference, look it up in Google's documentation. Rank it the same way: everything of a kind the owner would mind losing is broad, and a narrow slice is some. If you cannot find it, show it as "not sure" and never as safe.
+An app's level is its **strongest** permission. If a permission is not in the reference, look it up in Google's documentation. Rank it like the closest permission in the reference. If you cannot find it, show it as "not sure" and never as safe.
 
 **Broad does not mean bad.** A mail app has to read mail. The question is always the same: does this app need that much, and does the owner still use it?
 
 ### Step 3: Ask about the ones that matter
 
-If the owner asked a direct question, such as who can read their email, answer it first. Then give the count and the broad ones. Do not walk the owner through dozens of sign-in-only apps one by one. Put those in one line and offer the list.
+If the owner asked a direct question, such as who can read their email, answer it first. Then give the count and the broad ones. After those, ask about the apps with some access as one short group. Do not walk the owner through dozens of sign-in-only apps one by one. Put those in one line and offer the list.
 
 ```
 46 outside apps can use your work account.
@@ -106,7 +106,7 @@ Reply "approve 1, 2", or tell me what to change.
 
 Call `revoke_my_oauth_app` once for each approved item, with its exact `clientId` and the `directoryId` you reviewed. Then read the list again and confirm that each one is gone.
 
-Say what removal does **not** do. The app keeps any data it already copied. The owner's account with that vendor, and any subscription, is still there. If they are worried about the data, they should delete the account at the vendor, or ask IT.
+Say what removal does **not** do. The app keeps any data it already copied. The owner's account with that vendor, and any subscription, is still there. The list also does not show mail forwarding, people who were given access to the mailbox, or access that the company set up for everyone. Do not say that nothing else can read their mail. If they are worried about the data, they should delete the account at the vendor, or ask IT.
 
 ### Step 6: Tell someone if it looks wrong
 
