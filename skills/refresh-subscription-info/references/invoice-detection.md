@@ -74,7 +74,7 @@ The two types carry very different reliability for the fields this skill cares a
 | Vendor | ✅ reliable | ✅ reliable |
 | Invoice date | ✅ reliable | ✅ reliable |
 | Per-unit cost | ✅ reliable | ❌ **DO NOT use** — prorated math will be wrong |
-| Cost structure (user / flat / tiered) | ✅ reliable | ⚠️ OK if explicitly stated |
+| Cost structure (user / contract) | ✅ reliable | ⚠️ OK if explicitly stated |
 | Currency | ✅ reliable | ✅ reliable |
 | Billing frequency | ✅ derivable from service period | ❌ service period is partial |
 | Total seats (after this invoice) | ✅ reliable | ✅ reliable when stated ("Your subscription now includes N seats") |
@@ -99,16 +99,19 @@ If you find **only incrementals** for a vendor in the search window, treat it as
 
 ### Annual-vs-monthly cost normalization
 
-A separate but adjacent gotcha: full invoices can be quoted at different cadences. An annual invoice may show `$84/user/year`, which is `$7/user/month billed annually`. The skill normalizes:
+A separate but adjacent gotcha: full invoices can be quoted at different cadences. ShiftControl reads `cost` as the amount for **one whole billing period**. With `billingFrequency = "year"`, it is the price for a year:
 
-- Invoice says `$84/user` over a 1-year service period → store `cost = "7.00"`, `billingFrequency = "year"`, proposal shows it as `"$7.00/user/month billed annually"`.
+- Invoice says `$84/user` over a 1-year service period → store `cost = "84.00"`, `billingFrequency = "year"`, proposal shows it as `"$84.00/user/year"`.
+- Invoice says `$7/user/month, billed annually` → multiply by 12: store `cost = "84.00"`, `billingFrequency = "year"`. Storing `7.00` with `year` would record one twelfth of the real spend.
 - Invoice says `$8/user` over a 1-month service period → store `cost = "8.00"`, `billingFrequency = "month"`.
 
-ShiftControl stores per-unit cost AND billing frequency separately, so the normalization always preserves both pieces. Don't multiply / divide cost without also updating billingFrequency.
+Cost and billing frequency always change together. Never convert one without the other.
+
+**Check yearly records that are already saved.** Version 0.3.0 and earlier of this skill stored the monthly price with `year`. If a yearly record is about one twelfth of the invoice's yearly price, propose the correction and say that the real price did not go up.
 
 **Cadence is `month` or `year` only — no `quarter`.** ShiftControl's product currently renders monthly and annual cadences; a `quarter` value (which the API technically accepts) does not display correctly. When an invoice is billed quarterly, convert it to the annual equivalent (quarterly amount × 4), store `billingFrequency = "year"`, and record the true cadence in the note (e.g. *"Billed quarterly; stored as annual equivalent"*). Revisit this once the product adds more cadences.
 
-**Cost structure is mandatory whenever a cost is written.** In ShiftControl, a cost with a blank `costStructure` is **not counted in spend totals** — the app silently drops out of the numbers. So treat `cost` + `costStructure` + `costCurrency` as an all-or-nothing set: never propose a bare cost. Full invoices reliably reveal the structure (per-seat line items → `user`, presented as "per user"; a single fixed charge → `flat`, presented as "flat fee (per contract)"; usage brackets → `tiered`). When it's genuinely ambiguous, ASK the user rather than leaving it blank. Always use the plain labels "per user" and "flat fee (per contract)" when talking to the user — the bare word "flat" is unclear — while still storing the `flat` value. This also means a useful standalone audit: any existing app that already has a cost but a blank structure should be flagged for the user to fix, because its spend isn't being counted today.
+**Cost structure is mandatory whenever a cost is written.** In ShiftControl, a cost with a blank `costStructure` is **not counted in spend totals** — the app silently drops out of the numbers. So treat `cost` + `costStructure` + `costCurrency` as an all-or-nothing set: never propose a bare cost. Full invoices reliably reveal the structure (per-seat line items → `user`, presented as "per user"; a single fixed charge → `contract`, presented as "flat fee (per contract)"; usage brackets → ask the user). When it's genuinely ambiguous, ASK the user rather than leaving it blank. Always use the plain labels "per user" and "flat fee (per contract)" when talking to the user — the bare word "flat" is unclear — while storing the `contract` value. This also means a useful standalone audit: any existing app that already has a cost but a blank structure should be flagged for the user to fix, because its spend isn't being counted today.
 
 ## Vendor identity beyond the "From" address
 

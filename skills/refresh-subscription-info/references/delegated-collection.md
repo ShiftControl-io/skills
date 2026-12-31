@@ -85,7 +85,7 @@ Name the file so it's obvious months later: `subscription-collection-<org>-<YYYY
       "invoiceType": "full",
       "invoiceDate": "2026-03-15",
       "servicePeriod": { "start": "2026-03-15", "end": "2027-03-14" },
-      "perUnitCost": "7.00",
+      "perUnitCost": "84.00",
       "costStructure": "user",
       "currency": "USD",
       "billingFrequency": "year",
@@ -95,7 +95,7 @@ Name the file so it's obvious months later: `subscription-collection-<org>-<YYYY
       "billedVia": null,
       "source": { "type": "xero", "ref": "Bill INV-1234" },
       "confidence": "high",
-      "note": "Line items showed 50 × $7.00."
+      "note": "Line items showed 50 × $84.00."
     }
   ],
   "uncertain": [
@@ -116,9 +116,9 @@ Every field maps onto something the skill already writes or already reasons abou
 | `invoiceType` | `full` or `incremental`; drives the reliability matrix | yes |
 | `invoiceDate` | The note line, and latest-invoice selection | yes |
 | `perUnitCost` | `cost` — decimal string, never a number | no |
-| `costStructure` | `costStructure` — `user` / `flat` / `tiered` | required whenever `perUnitCost` is present |
+| `costStructure` | `costStructure` — `user` / `contract` (read `flat` in an older file as `contract`) | required whenever `perUnitCost` is present |
 | `currency` | `costCurrency` — ISO 4217 | required whenever `perUnitCost` is present |
-| `billingFrequency` | `billingFrequency` — `month` or `year` only, never `quarter` | no |
+| `billingFrequency` | `billingFrequency` — `month` or `year` only, never `quarter` | required whenever `perUnitCost` is present |
 | `totalSeats` | Context for the proposal | no |
 | `contractEndDate` | `contractEndDate` | no |
 | `planTier` | Context for the proposal | no |
@@ -126,7 +126,9 @@ Every field maps onto something the skill already writes or already reasons abou
 | `source` | Provenance shown in the proposal | yes |
 | `confidence` | `high` / `medium` / `low` — drives how the apply side presents it | yes |
 
-The all-or-nothing cost rule survives the handoff: **an observation carrying `perUnitCost` must carry `costStructure` and `currency` too.** An observation missing the structure goes in `uncertain`, not in `observations` with a blank field.
+`perUnitCost` is the price for one whole billing period. With `billingFrequency` set to `year`, it is the price for a year. A file made with an earlier version of this skill may hold the monthly price instead, so check a yearly price against the invoice total or the note, and ask if it is not clear.
+
+The all-or-nothing cost rule survives the handoff: **an observation carrying `perUnitCost` must carry `costStructure`, `currency` and `billingFrequency` too.** If any of the four is unknown, leave all four out of the observation and name the price and the missing part in `uncertain`. Keep the observation when it still holds a fact outside the price, such as `contractEndDate`, so the requestor can propose that fact. If nothing else is known, list the vendor in `uncertain` only.
 
 ### CSV columns
 
@@ -149,7 +151,7 @@ CSV can't carry `uncertain` and `skipped`, so when you write CSV, write the Mark
 1. **`schemaVersion`** — if you don't recognise it, say so and read what you can rather than guessing at unknown fields.
 2. **Staleness** — `generatedAt` more than about 60 days old means prices may have moved. Flag it in the proposal; don't refuse it.
 3. **Sanity** — costs that are negative, zero, absurd, or in a currency the organisation has never used get surfaced, not silently written. A `0.00` cost gets the same treatment as everywhere else in this skill: confirm with the user, never infer "free".
-4. **Structure completeness** — an observation with a cost but no `costStructure` is incomplete; treat it as uncertain and ask, exactly as you would for an ambiguous invoice.
+4. **Structure completeness** — an observation with a cost but no `costStructure`, `currency` or `billingFrequency` is incomplete; treat it as uncertain and ask, exactly as you would for an ambiguous invoice. After reading `flat` as `contract`, any value other than `user` or `contract`, such as `tiered` in an older file, is also uncertain: ask which structure and amount fit. In both cases, hold the cost, structure, currency and billing frequency together, because they describe one price. Fields outside the price, such as `contractEndDate`, can still go in the proposal.
 
 ### Then run the normal workflow
 
@@ -161,7 +163,7 @@ Show the provenance in the proposal so the reviewer knows where a figure came fr
 
 ```
 2. Example App
-   cost:  $8.00/user/month  →  $7.00/user/month
+   cost:  $8.00/user/month  →  $84.00/user/year
    source: collected by finance@example.com on 2026-09-14 (Xero bill INV-1234)
 ```
 

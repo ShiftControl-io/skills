@@ -79,6 +79,15 @@ jobs:
               fail=1
             fi
 
+            # Claude reads $5 below the frontmatter as "argument 5" and can replace
+            # it with a word the user typed. A backslash keeps it a dollar amount.
+            # A real argument uses the long form, $ARGUMENTS[0], so the two never look alike.
+            unescaped=$(awk '/^---$/{c++; next} c>=2' "$f" | grep -nE '(^|[^\\])\$[0-9]' || true)
+            if [ -n "$unescaped" ]; then
+              echo "::error file=$f::write a dollar amount as \\\$5, or an argument as \$ARGUMENTS[5], not \$5: $(echo "$unescaped" | head -3 | tr '\n' ' ')"
+              fail=1
+            fi
+
             # Directory name must match frontmatter name
             dir=$(basename "$(dirname "$f")")
             if [ "$dir" != "$name" ]; then
