@@ -99,12 +99,15 @@ If you find **only incrementals** for a vendor in the search window, treat it as
 
 ### Annual-vs-monthly cost normalization
 
-A separate but adjacent gotcha: full invoices can be quoted at different cadences. An annual invoice may show `$84/user/year`, which is `$7/user/month billed annually`. The skill normalizes:
+A separate but adjacent gotcha: full invoices can be quoted at different cadences. ShiftControl reads `cost` as the amount for **one whole billing period**. With `billingFrequency = "year"`, it is the price for a year:
 
-- Invoice says `$84/user` over a 1-year service period → store `cost = "7.00"`, `billingFrequency = "year"`, proposal shows it as `"$7.00/user/month billed annually"`.
+- Invoice says `$84/user` over a 1-year service period → store `cost = "84.00"`, `billingFrequency = "year"`, proposal shows it as `"$84.00/user/year"`.
+- Invoice says `$7/user/month, billed annually` → multiply by 12: store `cost = "84.00"`, `billingFrequency = "year"`. Storing `7.00` with `year` would record one twelfth of the real spend.
 - Invoice says `$8/user` over a 1-month service period → store `cost = "8.00"`, `billingFrequency = "month"`.
 
-ShiftControl stores per-unit cost AND billing frequency separately, so the normalization always preserves both pieces. Don't multiply / divide cost without also updating billingFrequency.
+Cost and billing frequency always change together. Never convert one without the other.
+
+**Check yearly records that are already saved.** Version 0.3.0 and earlier of this skill stored the monthly price with `year`. If a yearly record is about one twelfth of the invoice's yearly price, propose the correction and say that the real price did not go up.
 
 **Cadence is `month` or `year` only — no `quarter`.** ShiftControl's product currently renders monthly and annual cadences; a `quarter` value (which the API technically accepts) does not display correctly. When an invoice is billed quarterly, convert it to the annual equivalent (quarterly amount × 4), store `billingFrequency = "year"`, and record the true cadence in the note (e.g. *"Billed quarterly; stored as annual equivalent"*). Revisit this once the product adds more cadences.
 

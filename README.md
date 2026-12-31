@@ -97,8 +97,9 @@ The skills are written instructions. They contain no scripts or hooks, and they 
 - **ShiftControl.** Every skill reads your ShiftControl records through the connector. ShiftControl is the only service they change, and only after you approve.
 - **Email and Xero.** Only `refresh-subscription-info` looks for invoices there, and `set-up-app-access` can use the same steps for prices and seat counts. They use the email and Xero connectors you connected yourself, and only read. Invoice PDFs are read from a temporary file, which is deleted afterwards.
 - **What goes from an invoice to ShiftControl.** Cost, currency, billing frequency, contract end date, and a one-line note that names the vendor and invoice date. If a colleague collected the invoice, the note also names them. The invoice and the email are not sent.
+- **A vendor's own connector or API.** If you have connected one, `set-up-app-access` can read licenses, prices and members from it. It only reads.
 - **Files you provide.** A member export, a screenshot or a colleague's collection file is read only when you share it for that task. When you collect invoice details for someone else, the skill makes a file, shows it to you, and leaves the sending to you.
-- **Websites.** `set-up-app-access` and `triage-app-discovery` can look at a vendor's public pages. A link inside an invoice email is opened only if you say yes.
+- **Websites.** `set-up-app-access` and `triage-app-discovery` can look at a vendor's public pages. `review-my-app-permissions` can look up a permission in Google's public documentation. A link inside an invoice email is opened only if you say yes.
 - **Scheduled reports.** Some skills offer to set up a repeating report in your AI tool. It is created only if you agree, and it never changes anything.
 
 ## Privacy

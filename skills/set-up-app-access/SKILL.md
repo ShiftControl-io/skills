@@ -124,7 +124,7 @@ Reply "approve 1", or tell me what to change.
 2. **Record users** (Step 6).
 3. **Check currency and billing.** The app's currency must match the license prices, and the billing frequency must be `month` or `year`. If either is wrong, spend stops updating. Propose the fix with `update_app_subscription`. Before you change either one, check whether the saved amounts are already in the new currency and billing period:
    - **They are:** change the currency or billing frequency.
-   - **They are not**, for example \$10 a month moving to \$120 a year: show the whole plan, with every amount before and after, and get one approval for it. Then save the structure without the old license prices, so spend uses the app's own cost. Update the app's cost, cost structure, currency and billing frequency together. Add the new prices in the next step. If you do not know the app's new cost, or a save fails partway, stop and tell the admin what spend shows now.
+   - **They are not**, for example \$10 a month moving to \$120 a year: show the whole plan, with every amount before and after, and get one approval for it. Then save the structure without the old license prices, so spend uses the app's own cost. Update the app's cost, cost structure, currency and billing frequency together, with the platform fee if there is one. Add the new prices in the next step. If you do not know the app's new cost, or a save fails partway, stop and tell the admin what spend shows now.
 4. **Add prices.** Send the full structure again with the prices filled in, using the version from the last read.
 
 A price is **per user, per billing period of the app**. If the app bills yearly and the vendor quotes \$10 a month, the price is `120.00`. All licenses in one app use one currency.

@@ -140,6 +140,11 @@ If a step fails, say exactly which steps are done, and propose only what is left
 
 **Bringing an app back** to the review list (state `Pending`) permanently clears its link to an app record, and ShiftControl will not match it again. If the app is dismissed and the admin wants to track it, go straight from Dismissed to Added instead.
 
+First read the entry's `app` field in `list_app_discovery`. An app that was added and then dismissed keeps its link, and ShiftControl refuses `Added` while a link exists:
+
+- **Linked to the right app:** the app is already tracked, so there is nothing to link. Tell the admin, and leave the entry as it is.
+- **Linked to the wrong app:** the only way to change it is `Pending`, which clears the link for good, and then `Added` with the right app. Explain that and get approval for both steps.
+
 ### Step 7: Check and report
 
 Read the list again. Show how many are left, what changed, and anything that failed or whose outcome is unknown. Do not report success from the reply to a write.

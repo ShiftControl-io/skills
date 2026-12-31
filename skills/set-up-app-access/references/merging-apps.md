@@ -18,7 +18,12 @@ If you are not sure, ask. Leaving two entries apart costs little.
 
 **Keep the entry that users sign in through.** Archiving an app deletes its sign-on. If the app is linked to a connected directory, archiving also deletes the app and its access group in that directory.
 
-Read `get_app` for each entry. A value in `external_id` means the entry is linked to a directory app.
+`get_app` does not show the link, so check it like this:
+
+1. Call `list_directories`. If JumpCloud is not connected, no entry is linked.
+2. If it is connected, call `list_app_users` for each entry. A warning that the app has no link to an app in the directory means that the entry is not linked. If there is no such warning, or the call fails, treat the entry as linked.
+
+Show the admin what you found, and ask which entry users sign in through before you propose an archive.
 
 | Situation | Keep |
 |---|---|

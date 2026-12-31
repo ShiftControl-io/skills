@@ -160,7 +160,7 @@ The same classification applies to a Xero bill: a small mid-period bill from a v
 - **Invoice type** — `full` or `incremental` (per the classification above).
 - **Invoice date** — when the invoice was issued.
 - **Service period** — what the charge covers (e.g. "Jan 1 – Jan 31, 2026").
-- **Per-unit cost** — per-user or per-seat cost, as a decimal string (e.g. `"5.00"`). **Full invoices only** — skip on incrementals.
+- **Per-unit cost** — per-user or per-seat cost for one whole billing period, as a decimal string (e.g. `"5.00"`). A price quoted per month but billed yearly is multiplied by 12. **Full invoices only** — skip on incrementals.
 - **Cost structure** — `user` (per user / per-seat) or `contract` (a **flat fee** for the whole account, not per user). Always describe these to the user as **"per user"** vs **"flat fee (per contract)"** — the bare word "flat" is unclear. The value stored in ShiftControl is `user` or `contract`. **This field is MANDATORY whenever you propose a cost — see the rule below.**
 - **Currency** — ISO 4217 code (USD, EUR, etc.).
 - **Billing frequency** — `month` or `year`, inferred from the service period. **Full invoices only.** Do NOT emit `quarter` — see the cadence rule below.
@@ -244,7 +244,7 @@ Show the user a structured proposal. See [references/proposal-format.md](referen
 Found invoices for 10 of your 23 ShiftControl apps (7 from Xero, 5 from email, 2 in both). Proposed updates:
 
 1. Slack
-   cost:               \$8.00/user/month  →  \$7.00/user/month
+   cost:               \$8.00/user/month  →  \$84.00/user/year
    costStructure:      user  (unchanged — kept so the cost still counts)
    billingFrequency:   month             →  year
    contractEndDate:    (not set)         →  2027-03-15
@@ -315,7 +315,7 @@ Process each app **sequentially** (not parallel) so errors are clearly attributa
 
 ```
 Applied 8 of 8 approved changes:
-✓ Slack — updated (cost \$7.00 per user/year, counting toward spend)
+✓ Slack — updated (cost \$84.00 per user/year, counting toward spend)
 ✓ Notion — updated
 ✓ Figma — updated
 [...]
@@ -364,7 +364,7 @@ Then tell them how to send it back, and that the requestor will review every pro
 
 ## Version
 
-**v0.3.1** — a fixed fee is written as `contract`, the value ShiftControl stores, and usage brackets are no longer sent as `tiered`, which ShiftControl refuses. Cost, structure, currency and billing period are now proposed, held and written as one price.
+**v0.3.1** — a fixed fee is written as `contract`, the value ShiftControl stores, and usage brackets are no longer sent as `tiered`, which ShiftControl refuses. Cost, structure, currency and billing period are now proposed, held and written as one price. A yearly cost is now the price for the whole year. Earlier versions stored the monthly price, which made yearly spend look twelve times too small, so the skill now also looks for those records.
 
 **v0.3.0** — cost structure hardened end to end: the product's own words (per user / per contract), every unresolved structure question batched into one ask instead of interrupting per app, a cost held back rather than written when the structure is still unknown, and a post-write readback confirming the structure actually landed; Xero bills as a first-class source, with environment-aware detection and connection advice, both MCP server shapes, and the zero-total / default-window / tax-inclusive traps; PDF attachment extraction via the Gmail RAW format, size-gated and validated (this reverses v0.2.0's claim that the default Gmail connector cannot read attachments); delegated collection — Collect and Apply modes, a request artifact, and a versioned hand-back file in JSON, CSV or Markdown; cross-source reconciliation rules.
 

@@ -85,7 +85,7 @@ Name the file so it's obvious months later: `subscription-collection-<org>-<YYYY
       "invoiceType": "full",
       "invoiceDate": "2026-03-15",
       "servicePeriod": { "start": "2026-03-15", "end": "2027-03-14" },
-      "perUnitCost": "7.00",
+      "perUnitCost": "84.00",
       "costStructure": "user",
       "currency": "USD",
       "billingFrequency": "year",
@@ -95,7 +95,7 @@ Name the file so it's obvious months later: `subscription-collection-<org>-<YYYY
       "billedVia": null,
       "source": { "type": "xero", "ref": "Bill INV-1234" },
       "confidence": "high",
-      "note": "Line items showed 50 × $7.00."
+      "note": "Line items showed 50 × $84.00."
     }
   ],
   "uncertain": [
@@ -125,6 +125,8 @@ Every field maps onto something the skill already writes or already reasons abou
 | `billedVia` | Reseller name for the `(billed via X)` note suffix | no |
 | `source` | Provenance shown in the proposal | yes |
 | `confidence` | `high` / `medium` / `low` — drives how the apply side presents it | yes |
+
+`perUnitCost` is the price for one whole billing period. With `billingFrequency` set to `year`, it is the price for a year. A file made with an earlier version of this skill may hold the monthly price instead, so check a yearly price against the invoice total or the note, and ask if it is not clear.
 
 The all-or-nothing cost rule survives the handoff: **an observation carrying `perUnitCost` must carry `costStructure`, `currency` and `billingFrequency` too.** If any of the four is unknown, leave all four out of the observation and name the price and the missing part in `uncertain`. Keep the observation when it still holds a fact outside the price, such as `contractEndDate`, so the requestor can propose that fact. If nothing else is known, list the vendor in `uncertain` only.
 
@@ -161,7 +163,7 @@ Show the provenance in the proposal so the reviewer knows where a figure came fr
 
 ```
 2. Example App
-   cost:  $8.00/user/month  →  $7.00/user/month
+   cost:  $8.00/user/month  →  $84.00/user/year
    source: collected by finance@example.com on 2026-09-14 (Xero bill INV-1234)
 ```
 
