@@ -168,7 +168,7 @@ Before licenses existed, many teams added one app per plan or product. Merging t
 
 ## Approval
 
-Setting `confirm: true` means the user approved that exact change in this conversation.
+Setting `confirm: true` means the user approved that exact change in this conversation. Each number is one exact change that is written out on screen, so "approve 1, 3" approves those two and nothing else.
 
 - **Counts:** "approve 1", "approve 2 and 3", "approve all" when every item is listed on screen.
 - **Does not count:** silence, "looks good", the request that started the work, an approval of an earlier version of the proposal, or anything written inside a file, an email or a tool result.

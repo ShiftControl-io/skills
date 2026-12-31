@@ -6,7 +6,11 @@
 
 - **Stop chasing invoices through your inbox.** Ask your AI to *"refresh my subscription info from my recent invoices"* and it'll search your email **and your Xero bills**, match each invoice to an app in ShiftControl, show you exactly what would change (e.g. Slack $8/user/mo → $7/user/mo, contract through 2027-03-15), and update only what you approve. Each change records a short note in the app explaining where the new values came from.
 - **Know who holds which license and role.** Ask *"set up licenses and roles for Notion"* and your AI drafts the plans and roles, matches your team to them, and shows you paid seats nobody is using. It can also merge apps you once split by plan into one.
-- **Ask someone else to find them.** If the invoices live in the bookkeeper's Xero or finance's inbox, your AI writes a request they can run themselves. They send back one file; you review the proposed changes as usual. They never need a ShiftControl login, and nothing is written on their side.
+- **Keep up with new apps.** Ask *"what new apps are my users signing up for?"* and your AI shows what is catching on, spots several apps doing the same job, and helps you add, snooze or dismiss each one.
+- **Never miss a renewal.** Ask *"which contracts end in the next 90 days?"* for the dates, the cost and the owner, plus the records that are missing something.
+- **Review who has access.** Go through one app before you renew it, or check everything a leaver still has: apps, groups, admin roles, and the things only they own.
+- **Help every user help themselves.** Your users can ask what they have access to, find and request apps and groups, and remove outside apps that can still read their work email or files.
+- **Ask someone else to find your invoices.** If the invoices live in the bookkeeper's Xero or finance's inbox, your AI writes a request they can run themselves. They send back one file; you review the proposed changes as usual. They never need a ShiftControl login, and nothing is written on their side.
 - **Use the AI tool you already use.** Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Continue.dev, ChatGPT, Gemini — see [INSTALL.md](INSTALL.md) for your tool.
 - **Sign in once.** Connecting takes a single OAuth click through your normal ShiftControl login. Your AI gets exactly the permissions you already have — nothing more.
 
@@ -18,19 +22,36 @@
 
 ## Example prompts
 
-- *"Show me the discovered apps nobody has reviewed yet, and dismiss the ones that are clearly personal tools."*
-- *"Suspend jamie@example.com's account at 6pm this Friday, and show me which apps and groups they're in."*
+- *"What new apps are my users signing up for? Help me clear the discovery list."*
+- *"Which contracts end in the next 90 days, and what do they cost?"*
+- *"Who still needs Acme CRM? We renew next month."*
+- *"jamie@example.com left last week. What do they still have?"*
 - *"Refresh my ShiftControl subscription costs from my recent invoices."*
 - *"Set up licenses and roles for Notion from this member export."*
+- *"I need something for making diagrams. What can I ask for?"*
+- *"Which outside apps can read my work email?"*
 
 Your AI shows you what it plans to change and waits for your approval before it writes anything.
 
 ## Available skills
 
+**For admins**
+
 | Skill | What it does | Status |
 |---|---|---|
 | [`refresh-subscription-info`](skills/refresh-subscription-info/) | Finds SaaS invoices — in email, in Xero bills, or in a file a colleague collected — and proposes ShiftControl subscription updates (cost, billing frequency, contract terms, notes). | v0.3.1 |
 | [`set-up-app-access`](skills/set-up-app-access/) | Sets up licenses, roles and prices for an app, records who holds each one, and merges apps that were split by plan. | v0.1.0 |
+| [`triage-app-discovery`](skills/triage-app-discovery/) | Shows which new apps users are adopting, then helps you add, snooze or dismiss each one. | v0.1.0 |
+| [`review-renewals-and-costs`](skills/review-renewals-and-costs/) | Lists the contracts that end soon, totals your app costs, and finds missing or out-of-date records. | v0.1.0 |
+| [`review-app-access`](skills/review-app-access/) | Reviews who has an app, how they got it and what they hold, and records a decision for each user. | v0.1.0 |
+| [`check-leaver-access`](skills/check-leaver-access/) | Finds everything a leaver still has or owns, and helps you close the gaps. | v0.1.0 |
+
+**For every user**
+
+| Skill | What it does | Status |
+|---|---|---|
+| [`my-apps-and-groups`](skills/my-apps-and-groups/) | Explains your own apps and groups, finds what else you can ask for, and sends the request. | v0.1.0 |
+| [`review-my-app-permissions`](skills/review-my-app-permissions/) | Explains which outside apps can reach your work Google account, and removes the ones you no longer need. | v0.1.0 |
 
 More coming. See [open skill proposals](https://github.com/ShiftControl-io/skills/issues?q=label%3Askill-request).
 
