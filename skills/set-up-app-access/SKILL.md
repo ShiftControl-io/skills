@@ -81,10 +81,10 @@ Do not fill a gap from memory. Plans and role names change often. If you cannot 
 
 ### Step 4: Draft the setup
 
-Read [references/structure-patterns.md](references/structure-patterns.md) for the patterns and worked examples. The rules that matter most:
+Read [references/structure-patterns.md](references/structure-patterns.md). **Choose the layout first**, with its four questions, from this customer's evidence and not from the vendor's name or pricing page. If the evidence does not settle a question, ask the user before you draft. The rules that matter most:
 
 - **A license is something you pay for. A role is what someone may do.** Only a license can have a price.
-- **Most apps need one License choice and one Role choice.** For a suite sold as several products, use one Products choice that lets a person hold several.
+- **Most apps need one License choice and one Role choice.** For a suite sold as several products, use one Products choice that lets a person hold several. Give a product its own choice only when people here are on different plans of it.
 - **Let people hold several roles when the vendor does.** Some vendors give one role per person. Others, such as many cloud platforms, let one person hold several. Set the choice to match.
 - **Leave out the License choice when the vendor does not charge per person.** Record the total as a `contract` cost on the app, and set up roles only.
 - **Use Simple mode.** If the app needs choices that depend on other choices, set up what fits and point the user to the Advanced settings in ShiftControl for the rest.
@@ -96,6 +96,8 @@ Show the draft and ask for approval:
 
 ```
 Acme Docs: proposed setup (nothing is saved yet)
+
+Layout: one license per person, because the invoice shows two plans and nobody has both.
 
 License (one per person)        Price               Source
   Plus                          $10.00/month        invoice, 2026-03-08

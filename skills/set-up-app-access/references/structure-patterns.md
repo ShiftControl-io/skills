@@ -1,6 +1,25 @@
 # Structure patterns
 
-How to turn what a vendor sells into licenses and roles in ShiftControl. The product names here are examples of a **shape**. Always confirm the current plans, roles and prices for this customer. Do not copy them from this page.
+How to turn what a vendor sells into licenses and roles in ShiftControl. This works for any app. Vendors named here are **examples only**: never choose a layout because you recognize the vendor. Choose it from this customer's evidence, and confirm their current plans, roles and prices.
+
+## Choose the layout first
+
+Answer these four questions from the evidence you gathered, for any app:
+
+| Question | Yes | No |
+|---|---|---|
+| 1. Does the bill change when one more person gets a license? | Set up licenses. Go to 2. | No License choice. Go to 4. (Patterns 2 and 5) |
+| 2. Can one person hold more than one paid item at the same time? | Go to 3. | One License choice, `SINGLE`. (Pattern 1) |
+| 3. Can two people at this customer be on different plans of the **same** product? | That product gets its own choice. (Patterns 3 and 4) | All such products share one Products choice, `MULTIPLE`. (Pattern 3) |
+| 4. Can one person hold more than one role at the same time? | Role choice is `MULTIPLE`. | Role choice is `SINGLE`. |
+
+**What the vendor sells is not the answer.** A pricing page that lists Standard and Premium does not mean this customer has both. Question 3 is about the plans this customer pays for.
+
+**If the evidence does not answer a question, ask the user** before you draft, in their words. For question 3: "Are all your users on the same plan of each product, or are some on a different plan?" If the user does not know, draft the simpler layout, with fewer choices, and say in the draft that you assumed it.
+
+**Give the reason in the draft**, in one line, so the user can correct the layout and not only the names and prices.
+
+If no pattern below fits, follow the answers to the four questions, not the nearest pattern.
 
 ## The settings
 
@@ -43,33 +62,35 @@ A vendor can offer dozens of roles. Start with the roles people actually hold, p
 
 ## Pattern 3: a suite of separate products
 
-One vendor, several products, and each person has some of them. Atlassian is the usual example, with Jira, Confluence and Jira Service Management.
+One vendor, several products, and each person has some of them.
 
 ```
-Products   LICENSE, MULTIPLE, not ranked, optional   Confluence, Jira, Jira Service Management, ...
+Products   LICENSE, MULTIPLE, not ranked, optional   Product A, Product B, Product C, ...
 Role       ROLE, SINGLE, ranked, required            User < Product admin < Organization admin
 ```
 
 **Use one Products choice when each product has one plan for the whole company.** A person holds each product they use, and their cost is the sum. Name the options after the products, not the plans. Do not add a "None" option: a person who holds nothing shows as "Not set".
 
+For example, a company with Jira and Confluence, each on one plan, has the options "Jira" and "Confluence".
+
 Include every product that is billed per person, such as a sign-on or security add-on that covers everyone. Its invoice can be separate, so ask.
 
-**Use one choice for each product only when people are on different plans of the same product**, such as some on Standard and some on Premium:
+**Give a product its own choice only when people here are on different plans of it**, such as some on Standard and some on Premium. Products with one plan stay together in the Products choice:
 
 ```
-Product A   LICENSE, SINGLE, ranked   None < Standard < Premium
-Product B   LICENSE, SINGLE, ranked   None < Standard
+Product A   LICENSE, SINGLE, ranked                  None < Standard < Premium
+Products    LICENSE, MULTIPLE, not ranked, optional   Product B, Product C
 ```
 
 Here the price of "None" is `0`.
 
 ## Pattern 4: a base subscription with a paid extra
 
-Everyone has the base, and some people have an extra. Microsoft 365 with the Office desktop apps is one example.
+Everyone has the base, and some people have an extra. For example, a company might pay for Microsoft 365 and buy the Office desktop apps separately for some people.
 
 ```
 License            LICENSE, SINGLE, ranked     one option for each base plan in use
-Office apps        LICENSE, SINGLE, ranked     None < Included in plan < Add-on
+Extra              LICENSE, SINGLE, ranked     None < Included in plan < Add-on
 ```
 
 If the vendor sells a single plan that already includes the extra, use one License choice and name the plans as the vendor does. Two choices are right only when the invoice shows two lines.
