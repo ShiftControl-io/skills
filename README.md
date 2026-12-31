@@ -44,7 +44,7 @@ Your AI shows you what it plans to change and waits for your approval before it 
 | [`triage-app-discovery`](skills/triage-app-discovery/) | Shows which new apps users are adopting, then helps you add, snooze or dismiss each one. | v0.1.0 |
 | [`review-renewals-and-costs`](skills/review-renewals-and-costs/) | Lists the contracts that end soon, totals your app costs, and finds missing or out-of-date records. | v0.1.0 |
 | [`review-app-access`](skills/review-app-access/) | Reviews who has an app, how they got it and what they hold, and records a decision for each user. | v0.1.0 |
-| [`check-leaver-access`](skills/check-leaver-access/) | Finds everything a leaver still has or owns, and helps you close the gaps. | v0.1.0 |
+| [`check-leaver-access`](skills/check-leaver-access/) | Finds the apps, groups, roles and ownership a leaver still has in ShiftControl, helps you close the gaps, and lists what to check by hand. | v0.1.0 |
 
 **For every user**
 

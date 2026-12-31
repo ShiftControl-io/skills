@@ -40,9 +40,13 @@ The **ShiftControl MCP** at `https://mcp.shiftcontrol.io/mcp` must be connected.
 
 ## Workflow
 
-### Step 1: Read everything first
+### Step 1: Read the lists first
 
-Call `list_app_discovery` with **no state filter**, sorted by `created_at`, and read every page. You need the apps that were already decided as well, because they can change. Call `list_apps` for every page too, so you know what is already tracked.
+- **Waiting for review:** `list_app_discovery` with state `Pending`, every page.
+- **Dismissed, but active again:** the same tool with state `Dismissed`, sorted by `updated_at`, newest first. Stop when the entries have had no activity in the last 90 days.
+- **Already tracked:** `list_apps`, every page.
+
+One entry can carry many events, so use a `pageSize` of about 25 if a page is too long to read. You do not need the added or snoozed entries.
 
 If the tool fails part way, say how much you read. Do not describe trends from part of the list.
 

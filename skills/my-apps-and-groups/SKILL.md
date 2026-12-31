@@ -84,9 +84,8 @@ Ask what they want to **do**, then search. `list_directory_apps` searches names,
 3. Check the final selection with `evaluate_my_app_access` again.
 4. For an app they already have, send the complete selection they want to end up with, not only the change.
 
-5. Once they approve, send it with `request_app_access`. Their reason goes in `justification`.
 
-**For a group:** the group must show `can_request_add`. Once they approve, send it with `request_group_membership` and `add`. Tell them if the group's type suggests that it does more than share email, such as giving access to a system.
+**For a group:** the group must show `can_request_add`. Tell them if the group's type suggests that it does more than share email, such as giving access to a system.
 
 Show the same proposal as for an app, with the group in place of the app and license. The approver of a group request is not shown in advance, so write "an admin" and no name.
 
@@ -104,6 +103,8 @@ Approver  Ana Reyes
 
 Reply "approve 1", or tell me what to change.
 ```
+
+Once they approve, send an app request with `request_app_access`, where their reason goes in `justification`. Send a group request with `request_group_membership` and `add`.
 
 After it is sent, read it back and give them the work item's number. Some requests are approved at once, for example when the requester is the approver. Even then, someone may have to set up the account. Do not promise a time.
 

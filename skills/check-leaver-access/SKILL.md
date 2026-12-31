@@ -107,10 +107,12 @@ Reply "approve 1, 2", or tell me what to change.
 
 1. **Stop sign-in.** If they have left and any account is still active, this comes first and does not wait for a handover, because suspending can be undone. Propose `disable_user`. It suspends the account in every directory now. Mail and files stay, and the workspace license is still billed. **A suspension scheduled for a later date may cover only one of the directories**, so read the tool's description to the admin and check every directory after that date.
 2. **Hand over what only they own.** A new owner takes over at the vendor before you remove the leaver from **that** app. The other removals do not have to wait. In ShiftControl, change the primary admin or budget owner with `update_app`. Suggest someone who is already involved, such as the app's other owner, and let the admin decide. For an app linked to a connected directory (`external_id` is set in `get_app`), it also writes the app to that directory and removes any group that was added to the app directly there. Tell the admin before they approve.
-3. **Remove access.** Direct app access: `unassign_from_app`. Group access: `update_group_members`. Access through a rule or a nested group cannot be removed here. Name the group if the reply shows it, and tell the admin where to look.
+3. **Remove access.** Direct app access: `unassign_from_app`. Group access: `update_group_members`. `list_user_groups` shows how they are in each group: only `named` can be removed. A group they are in "through child group" ends when they leave the child group. Access through a rule cannot be removed here. Name the group if the reply shows it, and tell the admin where to look.
    `unassign_from_app` has the same effect on a linked app as `update_app`.
 4. **Clean the records.** If a license or role stays recorded after the seat is really gone, propose `remove_app_access_holding`. Until then it still counts in spend. Do not remove it early, because it is the reminder that the seat is still paid for.
 5. **Track the rest.** For each job at a vendor, offer `create_work_item` with type `APP_REVOKE`, or `GENERAL` for other jobs, such as changing a shared password. For `APP_REVOKE`, send the app and the leaver's address as `targetUserEmail`. Without the address, the item is recorded against the admin. `GENERAL` does not accept either one, so name the leaver and the app in the title. If an offboarding item is already open, use it as the parent, so there is one place to look. Name any open work item that is assigned to the leaver, so the admin can give it to someone else in ShiftControl.
+
+**Never delete an account as part of this skill.** Deleting removes mail and files for good. If the admin wants that, it is a separate decision, made after the data has been handed over.
 
 ### If they have not left yet
 
@@ -118,8 +120,6 @@ They still have work to do, so **propose no removals for today**. Split the plan
 
 - **Before the last day:** the leaver moves ownership at each vendor while they can still sign in. This is much easier than recovering it later. Change the primary admin and budget owner in ShiftControl, and create the tasks.
 - **On the last day:** suspend the account. Ask for the exact time and time zone, then offer to schedule `disable_user`. List the removals under "Later", and offer to come back to them on that day.
-
-**Never delete an account as part of this skill.** Deleting removes mail and files for good. If the admin wants that, it is a separate decision, made after the data has been handed over.
 
 ### Step 5: Check, and say what you could not see
 

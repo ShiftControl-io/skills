@@ -1,6 +1,6 @@
 # Merging apps
 
-Several entries in ShiftControl for one real product, such as "Acme Standard" and "Acme Premium", or one entry for each product in a suite. The goal is one app with licenses, the same people, the same spend, and no one who loses access by surprise.
+Several entries in ShiftControl for one real product, such as "Acme Standard" and "Acme Premium", or one entry for each product in a suite. The goal is one app with licenses, the same users, the same spend, and no one who loses access by surprise.
 
 ## Should these be merged?
 
@@ -9,43 +9,43 @@ Merge when it is one vendor account, one admin console and usually one invoice.
 Do not merge when:
 
 - the entries are separate accounts or tenants, such as production and staging, or two regions
-- people sign in to them separately and both sign-ons are in use
-- different departments own and pay for them, and the user wants that split
+- users sign in to them separately and both sign-ons are in use
+- different departments own and pay for them, and the admin wants that split
 
 If you are not sure, ask. Leaving two entries apart costs little.
 
 ## Choose the app to keep
 
-**Keep the entry that people sign in through.** Archiving an app deletes its sign-on. If the app is linked to a connected directory, archiving also deletes the app and its access group in that directory.
+**Keep the entry that users sign in through.** Archiving an app deletes its sign-on. If the app is linked to a connected directory, archiving also deletes the app and its access group in that directory.
 
 Read `get_app` for each entry. A value in `external_id` means the entry is linked to a directory app.
 
 | Situation | Keep |
 |---|---|
 | One entry is linked or has single sign-on | That one |
-| None is linked | The one with the most people, or the clearest name |
-| More than one is linked | **Stop and ask.** The user must say which sign-on is live. Do not archive a linked entry until they have moved people to the other one and tested it. |
+| None is linked | The one with the most users, or the clearest name |
+| More than one is linked | **Stop and ask.** The admin must say which sign-on is live. Do not archive a linked entry until they have moved users to the other one and tested it. |
 
-A new app is rarely needed. An existing entry already has its people, history and contract record.
+A new app is rarely needed. An existing entry already has its users, history and contract record.
 
 ## Order
 
 Each step is its own numbered change. Do not start a step until the one before it is checked.
 
-1. **Record the starting point.** For every entry: people, groups, annual estimate, contract dates and notes. Show the user this table. It is also the only way back, because restoring an archived app does not restore its assignments.
+1. **Record the starting point.** For every entry: users, groups, annual estimate, contract dates and notes. Show the admin this table. It is also the only way back, because restoring an archived app does not restore its assignments.
 2. **Draft the licenses** on the app you keep. The old entries usually are the options: "Acme Standard" and "Acme Premium" become Standard and Premium. Save without prices.
-3. **Move the people.** Use `assign_to_app` to give the kept app the same groups and individuals as the old entries. Assign the group where the old entry used a group. Read the warning in that tool's description about groups in a connected directory. Say it to the user before they approve.
-4. **Record licenses.** Which old entry a person came from is good evidence of their plan. Check it against the vendor's list if you have one. **Old entries are often incomplete**, so people can hold products the entries never showed. When the two disagree, the vendor's list wins and spend can go up. Tell the user that the bill did not change, only the record of it. A person in both the Standard and the Premium entry needs a question, not a guess.
+3. **Move the users.** Use `assign_to_app` to give the kept app the same groups and individuals as the old entries. Assign the group where the old entry used a group. Read the warning in that tool's description about groups in a connected directory. Say it to the admin before they approve.
+4. **Record licenses.** Which old entry a user came from is good evidence of their plan. Check it against the vendor's list if you have one. **Old entries are often incomplete**, so users can hold products the entries never showed. When the two disagree, the vendor's list wins and spend can go up. Tell the admin that the bill did not change, only the record of it. A user in both the Standard and the Premium entry needs a question, not a guess.
 5. **Move the contract details.** Copy the renewal date, billing frequency and currency that still apply to the kept app. If the old entries disagree, ask.
 6. **Rename the kept app** if it still carries a plan name. `update_app` also writes to a connected directory. Read its description first.
-7. **Add prices.** From now until step 9, spend counts both the kept app and the old entries. Tell the user, and go straight on.
+7. **Add prices.** From now until step 9, spend counts both the kept app and the old entries. Tell the admin, and go straight on.
 8. **Check before you archive.** All of these must be true:
-   - everyone in an old entry is in the kept app, or the user said they should not be
-   - everyone has a license recorded, or the user accepted the gap
+   - everyone in an old entry is in the kept app, or the admin said they should not be
+   - everyone has a license recorded, or the admin accepted the gap
    - the kept app's annual estimate equals the old entries added together, or you can explain the difference
    - no old entry holds a sign-on that is still in use
    - no old entry has an open request. Check with `list_work_items`
-   - if employees can request an old entry, they can also request the kept app. Compare `requestable` in `get_app`. If the kept app is off, propose `update_app` with `requestable: true` as its own numbered change. For an app linked to a connected directory, that call also removes any group that was added to the app directly in that directory's console. Say so before the user approves
+   - if employees can request an old entry, they can also request the kept app. Compare `requestable` in `get_app`. If the kept app is off, propose `update_app` with `requestable: true` as its own numbered change. For an app linked to a connected directory, that call also removes any group that was added to the app directly in that directory's console. Say so before the admin approves
 9. **Archive the old entries.** Ask for this approval on its own. Name each entry and say what goes with it:
 
 ```
@@ -54,16 +54,16 @@ Last step: archive the old entries. The new setup is checked and complete.
 9. Archive "Acme Standard" (24 users) and "Acme Premium" (6 users)
    - All 30 users are already in "Acme"
    - Removes their assignments to the old entries, and any sign-on those entries have
-   - Removes the old entries' shortcuts from the employee portal. People open everything from "Acme"
+   - Removes the old entries' shortcuts from the employee portal. Users open everything from "Acme"
    - Keeps the cost and contract history
    - You can restore an entry later, but it comes back with no users in it
 
 Reply "approve 9" to archive them, or leave them for now.
 ```
 
-10. **Check again.** Read the archived list, the kept app and its people. Compare total spend with the starting point.
-11. **Think about new people.** If people get the kept app through a group, a new member gets the app with no license recorded. Offer a group default for what everyone in that group holds. Read the notes on group defaults in the main skill first.
+10. **Check again.** Read the archived list, the kept app and its users. Compare total spend with the starting point.
+11. **Think about new users.** If users get the kept app through a group, a new member gets the app with no license recorded. Offer a group default for what everyone in that group holds. Read the notes on group defaults in the main skill first.
 
-If the user stops before step 9, say plainly that both sets of entries still count toward spend. Offer to remove the prices from the kept app until they are ready.
+If the admin stops before step 9, say plainly that both sets of entries still count toward spend. Offer to remove the prices from the kept app until they are ready.
 
 Archive. Never delete. `delete_app` also removes the cost and contract record.

@@ -101,7 +101,7 @@ List every user, including the ones with no question. "The other 27" is not some
 Turn the decisions into numbered changes. Each one says what the user loses:
 
 - **Remove a direct assignment:** `unassign_from_app`. For an app linked to a connected directory (`external_id` is set in `get_app`), this also removes any group that was added to the app directly in that directory and is not in ShiftControl. That could cut off users you meant to keep. It can also reset the app's launch URL there. Tell the admin both, and ask if anyone manages the app's groups in that directory, before they approve.
-- **Remove a user from a group:** `update_group_members`. First call `list_user_apps` for that user. Every app that comes through the same group goes too, unless they also have it another way. Name those apps in the proposal.
+- **Remove a user from a group:** `update_group_members`. First call `list_user_apps` for that user. Every app with that group in `throughGroups` goes too, unless the user still gets it another way. `throughGroups` can list a chain of groups inside each other, so check in `list_user_groups` which ones the user is in directly (`named`). Only a direct membership can be removed. Name those apps in the proposal.
 - **Change a license or role:** this is a request, not a correction. Use `preview_bulk_app_access_change`, show the result, then `submit_bulk_app_access_change`. Someone may still have to make the change at the vendor.
 - **Keep:** no write. It goes in the record.
 
