@@ -7,7 +7,7 @@ metadata:
 
 # Review Renewals and Costs
 
-This skill reads the contracts and costs in ShiftControl and answers three questions: what renews soon, where the money goes, and which figures cannot be trusted yet. It then helps the admin plan each renewal. It reads records. It never contacts a vendor, cancels a contract or makes a payment.
+This skill reads the contracts and costs in ShiftControl and answers three questions: what renews soon, where the money goes, and which figures cannot be trusted yet. It then helps the admin plan each renewal. It changes ShiftControl's records only when the admin approves. It never contacts a vendor, cancels a contract or makes a payment.
 
 In this skill, **the admin** is the person you are talking to. **Users** are the accounts in their organization.
 
@@ -51,7 +51,7 @@ Use today's date and `contract_end_date`. The default window is 90 days. Use the
 | Group | What it is |
 |---|---|
 | **Ends soon** | The date is inside the window |
-| **Date has passed** | Yearly or longer: it probably renewed and the record was not updated, or it lapsed. Ask which. |
+| **Date has passed** | Any term longer than one month: it probably renewed and the record was not updated, or it lapsed. Ask which. |
 | **Rolls monthly** | The term is one month. An old date only means the record was not refreshed. List these in one line and not as missed renewals. |
 | **No date** | Paid, but nobody will be warned |
 | **Free for now** | Free of charge with an end date. Ask what it costs after that date. If the date is inside the window, list it under "Ends soon" too. |
@@ -66,7 +66,7 @@ Use `estimated_annual_cost`. Then say what the total does not cover:
 - **Free apps** count as zero.
 - **A cost per device** is not included in annual spend.
 - **A paid app with no cost or no cost type** is not counted. Name these apps. The real total is higher.
-- **An estimate that does not match `cost`.** When licenses have prices, ShiftControl adds up the licenses users hold, not the seats the vendor bills for. If `cost`, the notes or the admin say the vendor bills for more, show both figures and the gap. Use the billed figure in the headline total, and say that ShiftControl's own estimate is lower.
+- **An estimate that does not match `cost`.** When licenses have prices, ShiftControl adds up the licenses users hold, not the seats the vendor bills for. `cost` can be per user, per month or per year, so turn it into a yearly total before you compare. If the billed total is higher, from `cost`, the notes or the admin, show both figures and the gap. Use the billed figure in the headline total, and say that ShiftControl's own estimate is lower.
 
 Show the largest costs first. Group by `owning_department` if the admin wants to know who spends it.
 
@@ -75,7 +75,7 @@ Show the largest costs first. Group by `owning_department` if the admin wants to
 | Sign | What to ask |
 |---|---|
 | Paid, with no users in ShiftControl | Does anyone use it, or are users missing from the record? |
-| Suspended users still assigned (`disabled_user_count`) | Are you still paying for their seats? They are part of `user_count` if the estimate only adds up with them in it. |
+| Suspended users still assigned (`disabled_user_count`) | Are you still paying for their seats? To see whether `user_count` includes them, check which number of users, multiplied by the price, gives the estimate. |
 | More seats paid for than held | Can the seat count drop at renewal? |
 | Two apps that do the same job | Do you need both? |
 | Someone said it will not be renewed, but it is still in use | Where do its users go, and by when? |
@@ -99,10 +99,14 @@ Spend a year: $41,520.00 and €2,880.00, for 22 apps.
 Not in the total: Signly has no cost. Kiosk Manager is priced per device.
 
 Worth checking
-  Acme CRM: 40 seats on the invoice in the notes, 31 users assigned. 9 seats come to $5,400.00 a year.
+  Acme CRM: 40 seats on the invoice in the notes, 31 users assigned.
+  9 seats x $600.00 = $5,400.00 a year. The total uses the billed $24,000.00.
+  ShiftControl's own estimate is $18,600.00.
 
-1. Create a renewal task for Acme CRM, for Ana Reyes, due June 18
-2. Set Chartwell's budget owner to Ben Cole
+1. Create a renewal task for Acme CRM, for Ana Reyes, due June 18: find the notice period,
+   then decide whether to renew and for how many seats
+
+Chartwell has no budget owner. Who should it be?
 
 Reply "approve 1", or tell me what to change.
 ```
@@ -112,7 +116,7 @@ Every figure must be traceable to a record or to the admin's words. Show the sum
 ### Step 6: Make the approved changes
 
 - **Dates, terms, cost and notes:** `update_app_subscription`. Use a date only from a contract, an invoice or the admin. Do not work out a new end date by adding a year to the old one. Keep every existing line in the notes.
-- **Budget owner or primary admin:** `update_app`. For an app linked to a connected directory (`external_id` is set in `get_app`), it also writes the app to that directory and removes any group that was added to the app directly there. Tell the admin before they approve.
+- **Budget owner or primary admin:** `update_app`. For an app linked to a connected directory (`external_id` is set in `get_app`), it also writes the app to that directory and removes any group that was added to the app directly there. Tell the admin before they approve. Never pick an owner yourself. Ask.
 - **A renewal task:** `create_work_item` with type `SUBSCRIPTION_REVIEW`. Offer one for each contract that ends in the window and costs enough to be worth a decision. Before you propose it, call `list_work_items` with the app's ID from `list_apps` as `targetResourceId`, so you do not create a second one. The same ID goes in `appId` when you create it. Assign it to the budget owner, or the primary admin if there is none. If both are missing, ask. Put the due date before the notice deadline if you know it. If you do not, set it a few days from now and make "find the notice period" the first job in the description. In the proposal, name the app, the assignee, the due date and what they must decide.
 
 Then read the records again and report what changed.

@@ -51,12 +51,12 @@ Role      SINGLE, ranked, required     Member < Admin < Owner
 The company pays one fee, and what you want to know is who can do what. Many infrastructure and security tools work this way.
 
 ```
-Role      MULTIPLE, not ranked         one option for each vendor role you track
+Role      MULTIPLE, not ranked, required   one option for each vendor role you track
 ```
 
 Do not create a License choice. The cost stays on the app as a fixed cost. Use `SINGLE` and ranked instead if the vendor allows only one role for each user.
 
-**Include the ordinary role**, such as "Member", when most users are not admins. Make it the default. Without it, everyone who is not an admin shows as "Not set", which looks the same as "we do not know". A user can hold it together with an admin role.
+**Include the ordinary role**, such as "Member", when most users are not admins. Make the choice required and this role its default, and still record it for each user who holds it. Without it, everyone who is not an admin shows as "Not set", which looks the same as "we do not know". A user can hold it together with an admin role.
 
 A vendor can offer dozens of roles. Start with the roles users actually hold, plus every role that can manage members, billing or security. Offer to add the rest.
 

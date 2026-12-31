@@ -81,13 +81,12 @@ Ask what they want to **do**, then search. `list_directory_apps` searches names,
 
 1. Call `evaluate_my_app_access` with an empty selection to see the choices, the approver and any errors. If the app has no licenses or roles, there is nothing to choose.
 2. Suggest the **lowest** license and role that does the job. If the names do not make clear what each one allows, say so and ask what they need to do. Do not suggest an admin role unless their work needs it.
-3. Check the final selection with `evaluate_my_app_access` again.
-4. For an app they already have, send the complete selection they want to end up with, not only the change.
-
+3. For an app they already have, use the complete selection they want to end up with, not only the change.
+4. Check the final selection with `evaluate_my_app_access` again.
 
 **For a group:** the group must show `can_request_add`. Tell them if the group's type suggests that it does more than share email, such as giving access to a system.
 
-Show the same proposal as for an app, with the group in place of the app and license. The approver of a group request is not shown in advance, so write "an admin" and no name.
+Use the proposal below, with the group in place of the app and license. The approver of a group request is not shown in advance, so write "an admin" and no name.
 
 **Write the reason with them.** The approver reads it. One or two sentences: what they need to do, and for how long if it is temporary. Use only what they told you. If they gave no reason, ask.
 

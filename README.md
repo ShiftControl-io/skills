@@ -68,15 +68,16 @@ Distribution is the part every vendor still does its own way, so this repo carri
 
 [INSTALL.md](INSTALL.md) has setup instructions for each.
 
-Every skill in this repo follows three rules:
+Every skill in this repo follows two rules:
 
 - **Assumes the ShiftControl MCP server is installed and authenticated** — see INSTALL.md
 - **Proposes changes for human approval before any write** — no silent mutations
-- **Records a short note on each change** — so the next person to look at the app's record can see where the updated values came from
+
+Skills that update costs or licenses can also add a short note to the app's record that says where the new values came from.
 
 ## What the ShiftControl connector can do
 
-The plugin connects to the full ShiftControl MCP server, not just the tools the invoice skill uses. The tools that can make changes use your existing permissions. Claude asks you to approve the specific action before making a change.
+The plugin connects to the full ShiftControl MCP server, not just the tools these skills use. The tools that can make changes use your existing permissions. Your AI asks you to approve the specific action before making a change.
 
 - **Send emails and push requests.** Send directory account activation instructions or password reset emails, and send a verification request to someone's registered push device. Enabling an account that has never been activated can also send an activation email.
 - **Post and act on work items.** Create work items, post comments to them, update their status, and approve, deny or cancel them. Denying or canceling an item can also cancel its pending child items.

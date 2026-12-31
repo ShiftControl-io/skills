@@ -42,23 +42,23 @@ Each step is its own numbered change. Do not start a step until the one before i
 8. **Check before you archive.** All of these must be true:
    - everyone in an old entry is in the kept app, or the admin said they should not be
    - everyone has a license recorded, or the admin accepted the gap
-   - the kept app's annual estimate equals the old entries added together, or you can explain the difference
+   - the kept app's annual estimate equals the starting total of all the entries from step 1, including the app you kept, or you can explain the difference
    - no old entry holds a sign-on that is still in use
    - no old entry has an open request. Check with `list_work_items`
    - if employees can request an old entry, they can also request the kept app. Compare `requestable` in `get_app`. If the kept app is off, propose `update_app` with `requestable: true` as its own numbered change. For an app linked to a connected directory, that call also removes any group that was added to the app directly in that directory's console. Say so before the admin approves
 9. **Archive the old entries.** Ask for this approval on its own. Name each entry and say what goes with it:
 
 ```
-Last step: archive the old entries. The new setup is checked and complete.
+Archive the old entry. The new setup is checked and complete.
 
-9. Archive "Acme Standard" (24 users) and "Acme Premium" (6 users)
-   - All 30 users are already in "Acme"
-   - Removes their assignments to the old entries, and any sign-on those entries have
-   - Removes the old entries' shortcuts from the employee portal. Users open everything from "Acme"
+9. Archive "Acme Premium" (6 users)
+   - All 6 users are already in "Acme", which was "Acme Standard"
+   - Removes their assignments to the old entry, and any sign-on that entry has
+   - Removes the old entry's shortcut from the employee portal. Users open everything from "Acme"
    - Keeps the cost and contract history
    - You can restore an entry later, but it comes back with no users in it
 
-Reply "approve 9" to archive them, or leave them for now.
+Reply "approve 9" to archive it, or leave it for now.
 ```
 
 10. **Check again.** Read the archived list, the kept app and its users. Compare total spend with the starting point.

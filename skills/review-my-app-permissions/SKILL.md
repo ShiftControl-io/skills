@@ -96,7 +96,7 @@ Before you propose a removal, say what stops. Leave these alone unless the owner
 ```
 Remove these permissions (nothing is changed yet)
 
-1. Scribbly Notes: can no longer read your email and files. Notes already saved there stay there.
+1. Scribbly Notes: can no longer read or send your email, or read your files. Notes already saved there stay there.
 2. Oldmail Importer: can no longer read, send or delete your email.
 
 You can allow an app again later by signing in to it.
