@@ -126,7 +126,7 @@ Every field maps onto something the skill already writes or already reasons abou
 | `source` | Provenance shown in the proposal | yes |
 | `confidence` | `high` / `medium` / `low` — drives how the apply side presents it | yes |
 
-The all-or-nothing cost rule survives the handoff: **an observation carrying `perUnitCost` must carry `costStructure`, `currency` and `billingFrequency` too.** An observation missing any of them goes in `uncertain`, not in `observations` with a blank field.
+The all-or-nothing cost rule survives the handoff: **an observation carrying `perUnitCost` must carry `costStructure`, `currency` and `billingFrequency` too.** If any of the four is unknown, leave all four out of the observation and name the price and the missing part in `uncertain`. Keep the observation when it still holds a fact outside the price, such as `contractEndDate`, so the requestor can propose that fact. If nothing else is known, list the vendor in `uncertain` only.
 
 ### CSV columns
 
