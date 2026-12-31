@@ -66,7 +66,7 @@ Use `estimated_annual_cost`. Then say what the total does not cover:
 - **Free apps** count as zero.
 - **A cost per device** is not included in annual spend.
 - **A paid app with no cost or no cost type** is not counted. Name these apps. The real total is higher.
-- **An estimate that does not match `cost`.** When licenses have prices, ShiftControl adds up the licenses users hold, not the seats the vendor bills for. `cost` can be per user, per month or per year, so turn it into a yearly total before you compare. If the billed total is higher, from `cost`, the notes or the admin, show both figures and the gap. Use the billed figure in the headline total, and say that ShiftControl's own estimate is lower.
+- **An estimate that does not match `cost`.** When licenses have prices, ShiftControl adds up the licenses users hold, not the seats the vendor bills for. `cost` can be per user, per month or per year, so turn it into a yearly total before you compare. Show both figures and the gap. **`cost` alone does not prove what the vendor bills**, because an old price can stay there after licenses get their own prices. Use a billed figure in the headline total only when an invoice, a contract, a dated note or the admin confirms it. Otherwise use ShiftControl's estimate, and ask which figure is right.
 
 Show the largest costs first. Group by `owning_department` if the admin wants to know who spends it.
 

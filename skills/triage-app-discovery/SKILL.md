@@ -72,7 +72,7 @@ Look for apps that may already be tracked under a different name, such as "Acme 
 Start with the picture, not the table. Keep it to what the admin can act on:
 
 - **New:** apps first seen in the last 30 days, or since the date of the last review if the admin knows it
-- **Growing:** apps that gained current users in the same period, with the numbers
+- **Growing:** apps that gained current users in the same period, with the numbers. Count a user as new only if their earliest event is in the period **and** they have fewer than 10 events. ShiftControl keeps only the newest 10 for each user, so with 10 the first one may be missing. If you cannot tell, show the current users and do not call it growth
 - **Same job:** several apps that do one thing, such as three AI note takers. Suggest the one that more users chose, and ask. Leave the others open until the admin decides.
 - **Changed since a decision:** a **dismissed** app that now has several current users. A dismissed app never comes back to the review list on its own, so this check is the only way the admin will hear about it.
 

@@ -120,7 +120,7 @@ Reply "approve 1", or tell me what to change.
 
 **The order protects the customer's spend figures.** As soon as one license has a price, ShiftControl stops using the app's own cost and adds up the price of each license that users hold. If prices go in first, the app's spend falls to its platform fee until users are recorded.
 
-1. **Save licenses and roles without prices.** Then read the structure back for the new version and IDs.
+1. **Save licenses and roles without adding new prices.** If the app already has license prices, send them back unchanged, because this save replaces the whole structure and a price you leave out is removed. Then read the structure back for the new version and IDs.
 2. **Record users** (Step 6).
 3. **Check currency and billing.** The app's currency must match the license prices, and the billing frequency must be `month` or `year`. If either is wrong, spend stops updating. Propose the fix with `update_app_subscription`.
 4. **Add prices.** Send the full structure again with the prices filled in, using the version from the last read.

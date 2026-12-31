@@ -149,7 +149,7 @@ CSV can't carry `uncertain` and `skipped`, so when you write CSV, write the Mark
 1. **`schemaVersion`** — if you don't recognise it, say so and read what you can rather than guessing at unknown fields.
 2. **Staleness** — `generatedAt` more than about 60 days old means prices may have moved. Flag it in the proposal; don't refuse it.
 3. **Sanity** — costs that are negative, zero, absurd, or in a currency the organisation has never used get surfaced, not silently written. A `0.00` cost gets the same treatment as everywhere else in this skill: confirm with the user, never infer "free".
-4. **Structure completeness** — an observation with a cost but no `costStructure` is incomplete; treat it as uncertain and ask, exactly as you would for an ambiguous invoice.
+4. **Structure completeness** — an observation with a cost but no `costStructure` is incomplete; treat it as uncertain and ask, exactly as you would for an ambiguous invoice. After reading `flat` as `contract`, any value other than `user` or `contract`, such as `tiered` in an older file, is also uncertain: hold the cost, and ask which structure and amount fit. The other fields in the observation can still go in the proposal.
 
 ### Then run the normal workflow
 
