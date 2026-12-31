@@ -1,6 +1,6 @@
 ---
 name: check-leaver-access
-description: Check what a leaver still has, including apps, groups, licenses, admin roles and things they own, then close the gaps. Every change is proposed for approval first.
+description: "Find and close what a leaver still has: apps, groups, licenses, admin roles and things they own. Use when someone leaves or has left, or to prove their access is gone. You approve each change."
 metadata:
   version: "0.1.0"
 ---
@@ -81,7 +81,7 @@ Account: suspended in Google Workspace. ACTIVE in JumpCloud.
 Still there
   Admin roles     Acme CRM (Admin), Stackhouse Cloud (Owner, the only one)
   Shared access   Design tools group: shares one password
-  Paid seats      Acme CRM $50.00/month, Chartwell $18.00/month
+  Paid seats      Acme CRM \$50.00/month, Chartwell \$18.00/month
   Other apps      5 through the Sales group, 1 direct (Boardly)
   Owns            Primary admin of Stackhouse Cloud. Budget owner of Mailworks.
   Not tracked     Connected "Scribbly Notes" to their work account

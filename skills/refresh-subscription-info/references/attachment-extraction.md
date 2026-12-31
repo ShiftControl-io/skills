@@ -93,7 +93,7 @@ A valid PDF from this path starts with `%PDF-1.x` and ends with `%%EOF`. If the 
 
 ### Step 5 — Extract the text, then reuse the logic you already have
 
-Write the validated bytes to a temporary file and extract text — `pdfplumber` handles invoice tables better than `pypdf`, so prefer it and fall back if unavailable. Feed the extracted text into the **existing** Step 4 field extraction. A PDF is just another source of the same fields; nothing downstream changes.
+Write the validated bytes to a temporary file and extract text — `pdfplumber` handles invoice tables better than `pypdf`, so prefer it and fall back if unavailable. Feed the extracted text into the **existing** Step 4 field extraction. A PDF is just another source of the same fields; nothing downstream changes. Delete the temporary file as soon as you have the fields: it is a copy of someone's invoice.
 
 If text extraction returns less than roughly 50 characters, the PDF is almost certainly a scan. **Do not attempt OCR** — mark it uncertain and move on.
 

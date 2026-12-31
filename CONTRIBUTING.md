@@ -37,11 +37,12 @@ Other signing options (GPG, S/MIME) work too. See [GitHub's signing guide](https
 ## Adding a new skill
 
 1. Pick a name — lowercase, hyphens, ≤64 chars, no `anthropic` / `claude` reserved words.
-2. Create `skills/<name>/SKILL.md` with YAML frontmatter: `name`, `description` (≤200 chars), and `metadata.version` (start at `"0.1.0"`, quoted so YAML keeps it a string).
-3. Optional supporting files under `skills/<name>/references/`.
-4. Add an entry to the table in [README.md](README.md).
-5. If your skill needs new MCP tools that don't exist yet on `mcp.shiftcontrol.io`, file an issue (or a PR on the MCP server) first.
-6. Open a PR. CI validates frontmatter and signed commits. A CODEOWNER reviews.
+2. Create `skills/<name>/SKILL.md` with YAML frontmatter: `name`, `description` (≤200 chars, saying what the skill does **and when to use it**), and `metadata.version` (start at `"0.1.0"`, quoted so YAML keeps it a string).
+3. In `SKILL.md`, write dollar amounts with a backslash, such as `\$5.00`. Claude reads a plain `$5` as an argument placeholder. CI checks this.
+4. Optional supporting files under `skills/<name>/references/`.
+5. Add an entry to the table in [README.md](README.md).
+6. If your skill needs new MCP tools that don't exist yet on `mcp.shiftcontrol.io`, file an issue (or a PR on the MCP server) first.
+7. Open a PR. CI validates frontmatter and signed commits. A CODEOWNER reviews.
 
 Nothing needs adding to `.claude-plugin/`. The repo is published as a single Claude plugin whose root is the repo root, so every folder under `skills/` is picked up automatically.
 

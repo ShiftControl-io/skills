@@ -1,6 +1,6 @@
 ---
 name: review-app-access
-description: Review who has an app, how they got it and what they hold, then keep, reduce or remove access with the app's owner. Every change is proposed for approval first.
+description: "Review who has an app, how they got it and what they hold. Use for an access review, to find an app's admins or unused seats, or to cut access before a renewal. You approve each change."
 metadata:
   version: "0.1.0"
 ---

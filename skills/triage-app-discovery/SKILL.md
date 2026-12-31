@@ -1,6 +1,6 @@
 ---
 name: triage-app-discovery
-description: Work through the apps ShiftControl discovered, see what users are adopting, and add, snooze or dismiss each one. Every change is proposed for approval first.
+description: "Work through the apps ShiftControl discovered. Use to see which new apps or AI tools users are signing up for, or to clear the list by adding, snoozing or dismissing. You approve each change."
 metadata:
   version: "0.1.0"
 ---

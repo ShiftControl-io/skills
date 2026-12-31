@@ -1,6 +1,6 @@
 ---
 name: refresh-subscription-info
-description: Reconcile ShiftControl subscription records against real invoices — from email, Xero bills, or a file collected by a colleague. Every change is proposed for approval before any write.
+description: "Update ShiftControl subscription costs and terms from real invoices. Use to refresh or audit app costs from email, Xero or a colleague's file, or to ask a colleague for them. You approve each change."
 metadata:
   version: "0.3.1"
 ---
@@ -119,7 +119,7 @@ Read the **accounts-payable bills** (`ACCPAY`). Full procedure, both server shap
 - **Pass an explicit start date.** Xero bill tools default to roughly the last month; an annually-billed vendor will show nothing and look like "no bill found".
 - **Page through the results.** Around 30 per page; the first page is rarely the whole window.
 - **Never derive a cost from a zero-total bill's header — but do read its line items.** A zero total usually means a paired amortisation entry, not a free subscription. The header nets to zero while the positive line carries the real period cost. Always request line items; never read a zero total as a free plan.
-- **Never infer cost structure from a bill total, and never read `quantity` as a seat count.** $250 with no line items is equally consistent with a flat fee and 50 seats at $5, and on journal-style bills the quantity is `1.0` on every line. Seats and plan are often in the line-item *description* text. Failing that: the email invoice, or ask.
+- **Never infer cost structure from a bill total, and never read `quantity` as a seat count.** \$250 with no line items is equally consistent with a flat fee and 50 seats at \$5, and on journal-style bills the quantity is `1.0` on every line. Seats and plan are often in the line-item *description* text. Failing that: the email invoice, or ask.
 - **You can see that a Xero bill has an attachment; you cannot download it.** No MCP server exposes a file-fetch tool. Use the flag to send yourself to the same invoice in email.
 
 Also: use the **tax-exclusive subtotal**, not the tax-inclusive total. ShiftControl records the subscription price; GST/VAT is a tax position, not a price change.
@@ -170,7 +170,7 @@ The same classification applies to a Xero bill: a small mid-period bill from a v
 
 **Cost structure is a MUST-fill field (do not leave it blank).** ShiftControl does not count a cost that has no cost structure — the app drops out of spend totals, so a cost written without one is worse than no cost at all: the record looks populated and the number silently doesn't reach the spend figures. The cost record is therefore **all-or-nothing**: whenever you propose a `cost`, you MUST also set `costStructure` and `costCurrency`. Never write a bare cost.
 
-**Four fields describe one price: `cost`, `costStructure`, `costCurrency` and `billingFrequency`.** Propose them, hold them and write them together. If one is unknown, hold all four and ask. A new currency or billing period next to the old amount records a price nobody charges: $100 per month becomes $100 per year. Fields outside the price, such as the contract date, do not wait for it.
+**Four fields describe one price: `cost`, `costStructure`, `costCurrency` and `billingFrequency`.** Propose them, hold them and write them together. If one is unknown, hold all four and ask. A new currency or billing period next to the old amount records a price nobody charges: \$100 per month becomes \$100 per year. Fields outside the price, such as the contract date, do not wait for it.
 
 The product calls these **per user** and **per contract**; the API values are `user` and `contract`. Use the product's words when you talk to the user and the API's values when you write. An older record or collection file can say `flat`: it means `contract`. Usage brackets have no value of their own: use `contract` with the total fixed amount, or `user` with the per-user amount, and ask which one fits.
 
@@ -179,9 +179,9 @@ The product calls these **per user** and **per contract**; the API values are `u
 
   > **Cost structure needed — these won't count toward spend until it's set (3):**
   > Is each of these charged **per user** or **per contract**?
-  > - Notion — $10.00/month, invoice shows no seat count
-  > - Documenso — $9.00 already recorded, structure blank
-  > - Aspire — $5.00 already recorded, structure blank
+  > - Notion — \$10.00/month, invoice shows no seat count
+  > - Documenso — \$9.00 already recorded, structure blank
+  > - Aspire — \$5.00 already recorded, structure blank
 
 - **Never guess silently, and never write the cost without the answer.** If the user approves a change but leaves the structure question unanswered, apply the fields outside the price and **hold the whole price back** (cost, structure, currency and billing period), saying so explicitly: *"Applied Notion's contract date. Left the price alone — without per user or per contract it wouldn't count toward your spend anyway. Tell me which and I'll set it."*
 
@@ -244,7 +244,7 @@ Show the user a structured proposal. See [references/proposal-format.md](referen
 Found invoices for 10 of your 23 ShiftControl apps (7 from Xero, 5 from email, 2 in both). Proposed updates:
 
 1. Slack
-   cost:               $8.00/user/month  →  $7.00/user/month
+   cost:               \$8.00/user/month  →  \$7.00/user/month
    costStructure:      user  (unchanged — kept so the cost still counts)
    billingFrequency:   month             →  year
    contractEndDate:    (not set)         →  2027-03-15
@@ -252,15 +252,15 @@ Found invoices for 10 of your 23 ShiftControl apps (7 from Xero, 5 from email, 2
    notes update:       "Updated from Slack invoice dated 2026-03-15 (billed via Salesforce)"
 
 2. Notion
-   cost:               $12.00/user/month →  $10.00/user/month
+   cost:               \$12.00/user/month →  \$10.00/user/month
    source:             PDF attachment "Invoice 9929927848.pdf"
    notes update:       "Updated from Notion invoice dated 2026-03-08"
 
 Cost structure needed — these won't count toward spend until it's set (3):
 Is each of these charged per user or per contract?
-  - Notion: $10.00/month proposed above, but the invoice shows no seat count
-  - Documenso: cost $9.00 already recorded, structure blank
-  - Aspire: cost $5.00 already recorded, structure blank
+  - Notion: \$10.00/month proposed above, but the invoice shows no seat count
+  - Documenso: cost \$9.00 already recorded, structure blank
+  - Aspire: cost \$5.00 already recorded, structure blank
 
 Archive candidates (1): ChatGPT — you said you stopped paying.
 Apps with no invoice found (3): [list] — reply with a cost to record any of them.
@@ -288,7 +288,7 @@ Acceptable refinements that loop back to Step 7:
 - `drop the contract change on Slack but apply the cost change`
 - `exclude the GitHub one`
 - `per user` / `per contract` / `Notion is per user, the other two are per contract` — the answer to the batched cost-structure question. Fold it into the pending changes and apply them together.
-- `for Framer, estimate the annual cost from the proration` — the **opt-in proration estimate**. By default the skill does NOT derive a price from a prorated invoice. But if the user explicitly asks, compute the annualized figure from the prorated amount and billing period, propose it clearly **labelled as an estimate** (`"~S$652/year, estimated from a prorated invoice"`), and only write it on approval.
+- `for Framer, estimate the annual cost from the proration` — the **opt-in proration estimate**. By default the skill does NOT derive a price from a prorated invoice. But if the user explicitly asks, compute the annualized figure from the prorated amount and billing period, propose it clearly **labelled as an estimate** (`"~S\$652/year, estimated from a prorated invoice"`), and only write it on approval.
 
 NEVER treat any of the following as approval:
 
@@ -315,7 +315,7 @@ Process each app **sequentially** (not parallel) so errors are clearly attributa
 
 ```
 Applied 8 of 8 approved changes:
-✓ Slack — updated (cost $7.00 per user/year, counting toward spend)
+✓ Slack — updated (cost \$7.00 per user/year, counting toward spend)
 ✓ Notion — updated
 ✓ Figma — updated
 [...]

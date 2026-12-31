@@ -1,6 +1,6 @@
 ---
 name: review-renewals-and-costs
-description: See which app contracts end soon, what your apps cost, and which records are missing or out of date, then plan each renewal. Every change is proposed for approval first.
+description: "See which app contracts end soon and what your apps cost. Use to plan renewals, total software spend, find savings, or find missing dates and costs. You approve each change."
 metadata:
   version: "0.1.0"
 ---
@@ -88,20 +88,20 @@ ShiftControl does not know how often anyone uses an app. Never say that a seat i
 Renewals and costs, June 15 (nothing is changed yet)
 
 Next 90 days                Ends      A year       Budget owner   Do now
-  Acme CRM                  Jul 1     $24,000.00   Ana Reyes      Ask for the notice period today
-  Chartwell                 Aug 20    $3,600.00    not set        Name an owner
+  Acme CRM                  Jul 1     \$24,000.00   Ana Reyes      Ask for the notice period today
+  Chartwell                 Aug 20    \$3,600.00    not set        Name an owner
 
-Date has passed: Boardly (Apr 30, yearly, $1,200.00). Renewed or lapsed?
-No date: Mailworks ($2,400.00 a year).
-Roll monthly: 6 apps, $410.00 a month together.
+Date has passed: Boardly (Apr 30, yearly, \$1,200.00). Renewed or lapsed?
+No date: Mailworks (\$2,400.00 a year).
+Roll monthly: 6 apps, \$410.00 a month together.
 
-Spend a year: $41,520.00 and €2,880.00, for 22 apps.
+Spend a year: \$41,520.00 and €2,880.00, for 22 apps.
 Not in the total: Signly has no cost. Kiosk Manager is priced per device.
 
 Worth checking
   Acme CRM: 40 seats on the invoice in the notes, 31 users assigned.
-  9 seats x $600.00 = $5,400.00 a year. The total uses the billed $24,000.00.
-  ShiftControl's own estimate is $18,600.00.
+  9 seats x \$600.00 = \$5,400.00 a year. The total uses the billed \$24,000.00.
+  ShiftControl's own estimate is \$18,600.00.
 
 1. Create a renewal task for Acme CRM, for Ana Reyes, due June 18: find the notice period,
    then decide whether to renew and for how many seats

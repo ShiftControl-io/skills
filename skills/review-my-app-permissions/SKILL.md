@@ -1,6 +1,6 @@
 ---
 name: review-my-app-permissions
-description: See which outside apps can reach your work Google account, what each can do, and which are risky, then remove the ones you no longer need. You approve every removal.
+description: "See which outside apps can reach your own work Google account. Use to check what can read your email or files, or to clean up connected apps. You approve every removal."
 metadata:
   version: "0.1.0"
 ---

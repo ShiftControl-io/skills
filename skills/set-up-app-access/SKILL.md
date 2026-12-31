@@ -1,6 +1,6 @@
 ---
 name: set-up-app-access
-description: Set up licenses, roles and prices for an app in ShiftControl, record who holds each one, and merge apps that were split by plan. Every change is proposed for approval first.
+description: "Set up an app's licenses, roles and prices, and who holds each. Use to track plans, seats or admins, or to merge entries for one app split by plan. You approve each change."
 metadata:
   version: "0.1.0"
 ---
@@ -102,8 +102,8 @@ Acme Docs: proposed setup (nothing is saved yet)
 Layout: one license per user, because the invoice shows two plans and nobody has both.
 
 License (one per user)        Price               Source
-  Plus                          $10.00/month        invoice, 2026-03-08
-  Business                      $18.00/month        invoice, 2026-03-08
+  Plus                          \$10.00/month        invoice, 2026-03-08
+  Business                      \$18.00/month        invoice, 2026-03-08
 
 Role (one per user)           Can be requested?
   Member                        yes
@@ -125,7 +125,7 @@ Reply "approve 1", or tell me what to change.
 3. **Check currency and billing.** The app's currency must match the license prices, and the billing frequency must be `month` or `year`. If either is wrong, spend stops updating. Propose the fix with `update_app_subscription`. Before you change either one, confirm that the app's cost and license prices are amounts in the new currency and billing period.
 4. **Add prices.** Send the full structure again with the prices filled in, using the version from the last read.
 
-A price is **per user, per billing period of the app**. If the app bills yearly and the vendor quotes $10 a month, the price is `120.00`. All licenses in one app use one currency.
+A price is **per user, per billing period of the app**. If the app bills yearly and the vendor quotes \$10 a month, the price is `120.00`. All licenses in one app use one currency.
 
 If users are not fully recorded, tell the admin how many are missing and what spend will show before you add prices. Let them choose.
 

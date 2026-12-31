@@ -1,6 +1,6 @@
 ---
 name: my-apps-and-groups
-description: See your own apps, groups and licenses at work, find what else you can ask for, and request or give up access. For everyone, not only admins. You approve every request.
+description: "See your own work apps, groups and licenses, and ask for more. Use when you want to know what you have, find or request an app or group, check a request, or give access back."
 metadata:
   version: "0.1.0"
 ---
