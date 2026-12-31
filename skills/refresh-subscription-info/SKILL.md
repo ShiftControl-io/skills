@@ -170,6 +170,8 @@ The same classification applies to a Xero bill: a small mid-period bill from a v
 
 **Cost structure is a MUST-fill field (do not leave it blank).** ShiftControl does not count a cost that has no cost structure — the app drops out of spend totals, so a cost written without one is worse than no cost at all: the record looks populated and the number silently doesn't reach the spend figures. The cost record is therefore **all-or-nothing**: whenever you propose a `cost`, you MUST also set `costStructure` and `costCurrency`. Never write a bare cost.
 
+**Four fields describe one price: `cost`, `costStructure`, `costCurrency` and `billingFrequency`.** Propose them, hold them and write them together. If one is unknown, hold all four and ask. A new currency or billing period next to the old amount records a price nobody charges: $100 per month becomes $100 per year. Fields outside the price, such as the contract date, do not wait for it.
+
 The product calls these **per user** and **per contract**; the API values are `user` and `contract`. Use the product's words when you talk to the user and the API's values when you write. An older record or collection file can say `flat`: it means `contract`. Usage brackets have no value of their own: use `contract` with the total fixed amount, or `user` with the per-user amount, and ask which one fits.
 
 - **When the invoice makes the structure clear, set it.** Per-seat line items, a quantity × unit-amount line, or "N users × $X" → `user`. A single fixed charge with no seat language anywhere → `contract`. Usage brackets → ask.
@@ -181,7 +183,7 @@ The product calls these **per user** and **per contract**; the API values are `u
   > - Documenso — $9.00 already recorded, structure blank
   > - Aspire — $5.00 already recorded, structure blank
 
-- **Never guess silently, and never write the cost without the answer.** If the user approves a change but leaves the structure question unanswered, apply the other fields and **hold the cost back**, saying so explicitly: *"Applied Notion's contract date. Left the cost alone — without per user or per contract it wouldn't count toward your spend anyway. Tell me which and I'll set it."*
+- **Never guess silently, and never write the cost without the answer.** If the user approves a change but leaves the structure question unanswered, apply the fields outside the price and **hold the whole price back** (cost, structure, currency and billing period), saying so explicitly: *"Applied Notion's contract date. Left the price alone — without per user or per contract it wouldn't count toward your spend anyway. Tell me which and I'll set it."*
 
 **Billing cadence — `month` or `year` only.** ShiftControl's product currently supports monthly and annual cadences. Even though the API technically accepts `quarter`, a quarterly value doesn't render correctly in the product, so **do not emit `quarter`**. When an invoice is billed quarterly, convert it to the annual equivalent (quarterly amount × 4), set `billingFrequency = "year"`, and record the real cadence in the note: *"Billed quarterly; stored as annual equivalent."*
 
@@ -220,7 +222,7 @@ If no app matches, **skip the invoice** and surface it in a "found but not track
 
 ### Step 6 — Build the diff
 
-For each matched (invoice, app) pair, compute field-by-field which values differ between what's currently in ShiftControl and what the invoice shows. Only changed fields become candidate updates. Remember the cost-structure rule: if you're changing `cost`, ensure `costStructure` and `costCurrency` are part of the same proposed update.
+For each matched (invoice, app) pair, compute field-by-field which values differ between what's currently in ShiftControl and what the invoice shows. Only changed fields become candidate updates. The price is the exception: if `cost`, `costStructure`, `costCurrency` or `billingFrequency` changes, all four go in the same proposed update, and the user approves or declines them as one item.
 
 ### Step 6a — Apps with no invoice: offer manual entry
 
@@ -304,7 +306,7 @@ For each approved (app, changes) pair, call `update_app_subscription` with:
 
 - `appId`: the UUID from Step 1.
 - `confirm: true` — set this only because you just obtained the user's explicit approval.
-- **Only the fields that actually changed** (omit unchanged ones — they keep their current value on the backend), **except** that whenever `cost` is in the change set you MUST also send `costStructure` and `costCurrency` so the cost is counted.
+- **Only the fields that actually changed** (omit unchanged ones — they keep their current value on the backend), **except** the price: whenever `cost`, `costStructure`, `costCurrency` or `billingFrequency` is in the change set, send all four, so the cost is counted and the amount matches its currency and billing period.
 - `notes`: write a single line in the form `"Updated from <Vendor> invoice dated <YYYY-MM-DD>"`. If the invoice came via a reseller (e.g. Slack billed by Salesforce, Google Workspace billed by ShiftControl), append `(billed via <Reseller>)` — e.g. `"Updated from Slack invoice dated 2026-03-15 (billed via Salesforce)"`. For a Xero bill use `"Updated from <Vendor> bill dated <YYYY-MM-DD> (via Xero)"`. For a collection file append the collector — `"(collected by finance@example.com)"`. For user-provided figures use `"Updated from user-provided figures on <date>"`. **Replace** any previous skill-written line of the same form (this skill runs repeatedly; we don't want notes to accumulate one line per run). Match for replacement using the pattern: line begins with `Updated from ` and contains `invoice dated <YYYY-MM-DD>`, `bill dated <YYYY-MM-DD>`, or `user-provided figures on`. **Preserve every other line** the user (or any other source) put in the notes field — only the skill's own previous "Updated from..." line gets replaced. If no such previous line exists, add the new one at the end.
 
 Process each app **sequentially** (not parallel) so errors are clearly attributable.
@@ -362,7 +364,7 @@ Then tell them how to send it back, and that the requestor will review every pro
 
 ## Version
 
-**v0.3.1** — a fixed fee is written as `contract`, the value ShiftControl stores, and usage brackets are no longer sent as `tiered`, which ShiftControl refuses.
+**v0.3.1** — a fixed fee is written as `contract`, the value ShiftControl stores, and usage brackets are no longer sent as `tiered`, which ShiftControl refuses. Cost, structure, currency and billing period are now proposed, held and written as one price.
 
 **v0.3.0** — cost structure hardened end to end: the product's own words (per user / per contract), every unresolved structure question batched into one ask instead of interrupting per app, a cost held back rather than written when the structure is still unknown, and a post-write readback confirming the structure actually landed; Xero bills as a first-class source, with environment-aware detection and connection advice, both MCP server shapes, and the zero-total / default-window / tax-inclusive traps; PDF attachment extraction via the Gmail RAW format, size-gated and validated (this reverses v0.2.0's claim that the default Gmail connector cannot read attachments); delegated collection — Collect and Apply modes, a request artifact, and a versioned hand-back file in JSON, CSV or Markdown; cross-source reconciliation rules.
 

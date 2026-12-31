@@ -118,7 +118,7 @@ Every field maps onto something the skill already writes or already reasons abou
 | `perUnitCost` | `cost` — decimal string, never a number | no |
 | `costStructure` | `costStructure` — `user` / `contract` (read `flat` in an older file as `contract`) | required whenever `perUnitCost` is present |
 | `currency` | `costCurrency` — ISO 4217 | required whenever `perUnitCost` is present |
-| `billingFrequency` | `billingFrequency` — `month` or `year` only, never `quarter` | no |
+| `billingFrequency` | `billingFrequency` — `month` or `year` only, never `quarter` | required whenever `perUnitCost` is present |
 | `totalSeats` | Context for the proposal | no |
 | `contractEndDate` | `contractEndDate` | no |
 | `planTier` | Context for the proposal | no |
@@ -126,7 +126,7 @@ Every field maps onto something the skill already writes or already reasons abou
 | `source` | Provenance shown in the proposal | yes |
 | `confidence` | `high` / `medium` / `low` — drives how the apply side presents it | yes |
 
-The all-or-nothing cost rule survives the handoff: **an observation carrying `perUnitCost` must carry `costStructure` and `currency` too.** An observation missing the structure goes in `uncertain`, not in `observations` with a blank field.
+The all-or-nothing cost rule survives the handoff: **an observation carrying `perUnitCost` must carry `costStructure`, `currency` and `billingFrequency` too.** An observation missing any of them goes in `uncertain`, not in `observations` with a blank field.
 
 ### CSV columns
 
@@ -149,7 +149,7 @@ CSV can't carry `uncertain` and `skipped`, so when you write CSV, write the Mark
 1. **`schemaVersion`** — if you don't recognise it, say so and read what you can rather than guessing at unknown fields.
 2. **Staleness** — `generatedAt` more than about 60 days old means prices may have moved. Flag it in the proposal; don't refuse it.
 3. **Sanity** — costs that are negative, zero, absurd, or in a currency the organisation has never used get surfaced, not silently written. A `0.00` cost gets the same treatment as everywhere else in this skill: confirm with the user, never infer "free".
-4. **Structure completeness** — an observation with a cost but no `costStructure` is incomplete; treat it as uncertain and ask, exactly as you would for an ambiguous invoice. After reading `flat` as `contract`, any value other than `user` or `contract`, such as `tiered` in an older file, is also uncertain: hold the cost, and ask which structure and amount fit. The other fields in the observation can still go in the proposal.
+4. **Structure completeness** — an observation with a cost but no `costStructure`, `currency` or `billingFrequency` is incomplete; treat it as uncertain and ask, exactly as you would for an ambiguous invoice. After reading `flat` as `contract`, any value other than `user` or `contract`, such as `tiered` in an older file, is also uncertain: ask which structure and amount fit. In both cases, hold the cost, structure, currency and billing frequency together, because they describe one price. Fields outside the price, such as `contractEndDate`, can still go in the proposal.
 
 ### Then run the normal workflow
 
